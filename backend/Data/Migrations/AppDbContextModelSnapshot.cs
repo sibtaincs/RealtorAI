@@ -909,6 +909,9 @@ namespace RealEstateAI.Api.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("CompletionStatus")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ContactEmail")
                         .HasColumnType("nvarchar(max)");
 
@@ -940,16 +943,64 @@ namespace RealEstateAI.Api.Data.Migrations
                     b.Property<int?>("Floors")
                         .HasColumnType("int");
 
+                    b.Property<string>("FurnishingStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("HidePrice")
+                        .HasColumnType("bit");
+
                     b.Property<string>("ImageUrlsJson")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("InstallmentAvailable")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("InstallmentsRemaining")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsBbq")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsElevator")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsExactLocation")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsFeatured")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsGym")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsIntercom")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsJacuzzi")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsKidsPlayArea")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPetsAllowed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPowerBackup")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsPrayerRoom")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsReadyForPossession")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSauna")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsServantQuarters")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsSwimmingPool")
                         .HasColumnType("bit");
 
                     b.Property<double>("Latitude")
@@ -967,6 +1018,15 @@ namespace RealEstateAI.Api.Data.Migrations
                     b.Property<double>("Longitude")
                         .HasColumnType("float");
 
+                    b.Property<decimal?>("MonthlyInstallment")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("OccupancyStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OwnershipStatus")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("ParkingSpaces")
                         .HasColumnType("int");
 
@@ -975,6 +1035,12 @@ namespace RealEstateAI.Api.Data.Migrations
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("ReferenceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RentFrequency")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Status")
                         .HasColumnType("int");

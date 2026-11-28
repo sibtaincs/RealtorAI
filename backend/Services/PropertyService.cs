@@ -64,7 +64,29 @@ public class PropertyService : IPropertyService
         p.ContactEmail,
         p.ContactMobile,
         p.ContactLandline,
-        p.ContactWhatsapp);
+        p.ContactWhatsapp,
+        p.FurnishingStatus,
+        p.OccupancyStatus,
+        p.OwnershipStatus,
+        p.CompletionStatus,
+        p.IsExactLocation,
+        p.HidePrice,
+        p.RentFrequency,
+        p.ReferenceId,
+        p.InstallmentsRemaining,
+        p.MonthlyInstallment,
+        p.IsGym,
+        p.IsSwimmingPool,
+        p.IsSauna,
+        p.IsJacuzzi,
+        p.IsBbq,
+        p.IsKidsPlayArea,
+        p.IsPrayerRoom,
+        p.IsServantQuarters,
+        p.IsPetsAllowed,
+        p.IsIntercom,
+        p.IsElevator,
+        p.IsPowerBackup);
 
     public async Task<PagedResultDto<PropertyDto>> GetAsync(PropertyQueryDto query)
     {
@@ -221,7 +243,29 @@ public class PropertyService : IPropertyService
             ContactEmail = input.ContactEmail,
             ContactMobile = input.ContactMobile,
             ContactLandline = input.ContactLandline,
-            ContactWhatsapp = input.ContactWhatsapp
+            ContactWhatsapp = input.ContactWhatsapp,
+            FurnishingStatus = input.FurnishingStatus,
+            OccupancyStatus = input.OccupancyStatus,
+            OwnershipStatus = input.OwnershipStatus,
+            CompletionStatus = input.CompletionStatus,
+            IsExactLocation = input.IsExactLocation,
+            HidePrice = input.HidePrice,
+            RentFrequency = input.RentFrequency,
+            ReferenceId = input.ReferenceId,
+            InstallmentsRemaining = input.InstallmentsRemaining,
+            MonthlyInstallment = input.MonthlyInstallment,
+            IsGym = input.IsGym,
+            IsSwimmingPool = input.IsSwimmingPool,
+            IsSauna = input.IsSauna,
+            IsJacuzzi = input.IsJacuzzi,
+            IsBbq = input.IsBbq,
+            IsKidsPlayArea = input.IsKidsPlayArea,
+            IsPrayerRoom = input.IsPrayerRoom,
+            IsServantQuarters = input.IsServantQuarters,
+            IsPetsAllowed = input.IsPetsAllowed,
+            IsIntercom = input.IsIntercom,
+            IsElevator = input.IsElevator,
+            IsPowerBackup = input.IsPowerBackup
         };
 
         _db.Properties.Add(entity);
@@ -279,6 +323,28 @@ public class PropertyService : IPropertyService
         entity.ContactMobile = input.ContactMobile;
         entity.ContactLandline = input.ContactLandline;
         entity.ContactWhatsapp = input.ContactWhatsapp;
+        entity.FurnishingStatus = input.FurnishingStatus;
+        entity.OccupancyStatus = input.OccupancyStatus;
+        entity.OwnershipStatus = input.OwnershipStatus;
+        entity.CompletionStatus = input.CompletionStatus;
+        entity.IsExactLocation = input.IsExactLocation;
+        entity.HidePrice = input.HidePrice;
+        entity.RentFrequency = input.RentFrequency;
+        entity.ReferenceId = input.ReferenceId;
+        entity.InstallmentsRemaining = input.InstallmentsRemaining;
+        entity.MonthlyInstallment = input.MonthlyInstallment;
+        entity.IsGym = input.IsGym;
+        entity.IsSwimmingPool = input.IsSwimmingPool;
+        entity.IsSauna = input.IsSauna;
+        entity.IsJacuzzi = input.IsJacuzzi;
+        entity.IsBbq = input.IsBbq;
+        entity.IsKidsPlayArea = input.IsKidsPlayArea;
+        entity.IsPrayerRoom = input.IsPrayerRoom;
+        entity.IsServantQuarters = input.IsServantQuarters;
+        entity.IsPetsAllowed = input.IsPetsAllowed;
+        entity.IsIntercom = input.IsIntercom;
+        entity.IsElevator = input.IsElevator;
+        entity.IsPowerBackup = input.IsPowerBackup;
 
         await _db.SaveChangesAsync();
         return ToDto(entity);

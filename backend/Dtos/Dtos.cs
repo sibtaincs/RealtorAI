@@ -41,7 +41,30 @@ public record PropertyDto(
     string? ContactEmail = null,
     string? ContactMobile = null,
     string? ContactLandline = null,
-    string? ContactWhatsapp = null);
+    string? ContactWhatsapp = null,
+    // Property metadata (Zameen parity).
+    string? FurnishingStatus = null,
+    string? OccupancyStatus = null,
+    string? OwnershipStatus = null,
+    string? CompletionStatus = null,
+    bool IsExactLocation = false,
+    bool HidePrice = false,
+    string? RentFrequency = null,
+    string? ReferenceId = null,
+    int? InstallmentsRemaining = null,
+    decimal? MonthlyInstallment = null,
+    bool IsGym = false,
+    bool IsSwimmingPool = false,
+    bool IsSauna = false,
+    bool IsJacuzzi = false,
+    bool IsBbq = false,
+    bool IsKidsPlayArea = false,
+    bool IsPrayerRoom = false,
+    bool IsServantQuarters = false,
+    bool IsPetsAllowed = false,
+    bool IsIntercom = false,
+    bool IsElevator = false,
+    bool IsPowerBackup = false);
 
 public record PropertyInputDto(
     string Title,
@@ -75,7 +98,30 @@ public record PropertyInputDto(
     string? ContactEmail = null,
     string? ContactMobile = null,
     string? ContactLandline = null,
-    string? ContactWhatsapp = null);
+    string? ContactWhatsapp = null,
+    // Property metadata (Zameen parity).
+    string? FurnishingStatus = null,
+    string? OccupancyStatus = null,
+    string? OwnershipStatus = null,
+    string? CompletionStatus = null,
+    bool IsExactLocation = false,
+    bool HidePrice = false,
+    string? RentFrequency = null,
+    string? ReferenceId = null,
+    int? InstallmentsRemaining = null,
+    decimal? MonthlyInstallment = null,
+    bool IsGym = false,
+    bool IsSwimmingPool = false,
+    bool IsSauna = false,
+    bool IsJacuzzi = false,
+    bool IsBbq = false,
+    bool IsKidsPlayArea = false,
+    bool IsPrayerRoom = false,
+    bool IsServantQuarters = false,
+    bool IsPetsAllowed = false,
+    bool IsIntercom = false,
+    bool IsElevator = false,
+    bool IsPowerBackup = false);
 
 public record PropertyQueryDto(
     string? Search,

@@ -157,3 +157,12 @@
   &.risk-medium { border-color: #fcd34d; .dup-head strong, .dup-head span { color: #b45309; } }
   &.risk-high { border-color: #fca5a5; .dup-head strong, .dup-head span { color: #b91c1c; } }
 }
+
+.amenity-grid {
+  display: flex; flex-wrap: wrap; gap: 8px 16px;
+  label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .82rem; color: #334155; cursor: pointer;
+    input { width: auto; }
+  }
+}

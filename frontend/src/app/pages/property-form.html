@@ -225,6 +225,89 @@
           <label>Floors</label>
           <input type="number" [(ngModel)]="input.floors" />
         </div>
+        <div class="field">
+          <label>Furnishing status</label>
+          <select [(ngModel)]="input.furnishingStatus">
+            <option [ngValue]="''">Unknown</option>
+            <option [ngValue]="'Furnished'">Furnished</option>
+            <option [ngValue]="'Unfurnished'">Unfurnished</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Occupancy status</label>
+          <select [(ngModel)]="input.occupancyStatus">
+            <option [ngValue]="''">Unknown</option>
+            <option [ngValue]="'OwnerOccupied'">Owner occupied</option>
+            <option [ngValue]="'Rented'">Rented</option>
+            <option [ngValue]="'Vacant'">Vacant</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Ownership status</label>
+          <select [(ngModel)]="input.ownershipStatus">
+            <option [ngValue]="''">Unknown</option>
+            <option [ngValue]="'Freehold'">Freehold</option>
+            <option [ngValue]="'Leasehold'">Leasehold</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Completion status</label>
+          <select [(ngModel)]="input.completionStatus">
+            <option [ngValue]="''">Unknown</option>
+            <option [ngValue]="'Completed'">Completed</option>
+            <option [ngValue]="'UnderConstruction'">Under construction</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Exact location on map</label>
+          <select [(ngModel)]="input.isExactLocation">
+            <option [ngValue]="false">Approximate pin</option>
+            <option [ngValue]="true">Exact location</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Hide price from buyers</label>
+          <select [(ngModel)]="input.hidePrice">
+            <option [ngValue]="false">No</option>
+            <option [ngValue]="true">Yes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Rent frequency</label>
+          <select [(ngModel)]="input.rentFrequency">
+            <option [ngValue]="'PerMonth'">Per month</option>
+            <option [ngValue]="'PerYear'">Per year</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Reference ID</label>
+          <input type="text" [(ngModel)]="input.referenceId" placeholder="e.g. ID54913740" />
+        </div>
+        <div class="field">
+          <label>Remaining installments</label>
+          <input type="number" [(ngModel)]="input.installmentsRemaining" />
+        </div>
+        <div class="field">
+          <label>Monthly installment (PKR)</label>
+          <input type="number" [(ngModel)]="input.monthlyInstallment" />
+        </div>
+        <div class="field full">
+          <label>Structured amenities</label>
+          <div class="amenity-grid">
+            <label><input type="checkbox" [(ngModel)]="input.isGym" /> Gym</label>
+            <label><input type="checkbox" [(ngModel)]="input.isSwimmingPool" /> Swimming pool</label>
+            <label><input type="checkbox" [(ngModel)]="input.isSauna" /> Sauna</label>
+            <label><input type="checkbox" [(ngModel)]="input.isJacuzzi" /> Jacuzzi</label>
+            <label><input type="checkbox" [(ngModel)]="input.isBbq" /> BBQ</label>
+            <label><input type="checkbox" [(ngModel)]="input.isKidsPlayArea" /> Kids play area</label>
+            <label><input type="checkbox" [(ngModel)]="input.isPrayerRoom" /> Prayer room</label>
+            <label><input type="checkbox" [(ngModel)]="input.isServantQuarters" /> Servant quarters</label>
+            <label><input type="checkbox" [(ngModel)]="input.isPetsAllowed" /> Pets allowed</label>
+            <label><input type="checkbox" [(ngModel)]="input.isIntercom" /> Intercom</label>
+            <label><input type="checkbox" [(ngModel)]="input.isElevator" /> Elevator</label>
+            <label><input type="checkbox" [(ngModel)]="input.isPowerBackup" /> Power backup</label>
+          </div>
+        </div>
         <div class="field full">
           <label>Amenities (comma separated)</label>
           <textarea [(ngModel)]="input.amenitiesJson" placeholder="e.g. parking, garden, security"></textarea>

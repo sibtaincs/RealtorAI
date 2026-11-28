@@ -38,6 +38,28 @@ export interface PropertyDto {
   contactMobile?: string | null;
   contactLandline?: string | null;
   contactWhatsapp?: string | null;
+  furnishingStatus?: string | null;
+  occupancyStatus?: string | null;
+  ownershipStatus?: string | null;
+  completionStatus?: string | null;
+  isExactLocation?: boolean;
+  hidePrice?: boolean;
+  rentFrequency?: string | null;
+  referenceId?: string | null;
+  installmentsRemaining?: number | null;
+  monthlyInstallment?: number | null;
+  isGym?: boolean;
+  isSwimmingPool?: boolean;
+  isSauna?: boolean;
+  isJacuzzi?: boolean;
+  isBbq?: boolean;
+  isKidsPlayArea?: boolean;
+  isPrayerRoom?: boolean;
+  isServantQuarters?: boolean;
+  isPetsAllowed?: boolean;
+  isIntercom?: boolean;
+  isElevator?: boolean;
+  isPowerBackup?: boolean;
 }
 
 export interface PagedResult<T> {
@@ -104,6 +126,28 @@ export interface PropertyInput {
   contactMobile?: string | null;
   contactLandline?: string | null;
   contactWhatsapp?: string | null;
+  furnishingStatus?: string | null;
+  occupancyStatus?: string | null;
+  ownershipStatus?: string | null;
+  completionStatus?: string | null;
+  isExactLocation?: boolean;
+  hidePrice?: boolean;
+  rentFrequency?: string | null;
+  referenceId?: string | null;
+  installmentsRemaining?: number | null;
+  monthlyInstallment?: number | null;
+  isGym?: boolean;
+  isSwimmingPool?: boolean;
+  isSauna?: boolean;
+  isJacuzzi?: boolean;
+  isBbq?: boolean;
+  isKidsPlayArea?: boolean;
+  isPrayerRoom?: boolean;
+  isServantQuarters?: boolean;
+  isPetsAllowed?: boolean;
+  isIntercom?: boolean;
+  isElevator?: boolean;
+  isPowerBackup?: boolean;
 }
 
 export interface LeadDto {

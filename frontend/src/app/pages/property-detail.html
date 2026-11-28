@@ -101,6 +101,42 @@
             <div><span>📍</span><strong>{{ p.city }}</strong><small>City</small></div>
           </div>
 
+          @if (p.furnishingStatus || p.occupancyStatus || p.ownershipStatus || p.completionStatus) {
+            <div class="meta-grid">
+              @if (p.furnishingStatus) { <div class="meta-item"><small>Furnishing</small><strong>{{ p.furnishingStatus }}</strong></div> }
+              @if (p.occupancyStatus) { <div class="meta-item"><small>Occupancy</small><strong>{{ p.occupancyStatus }}</strong></div> }
+              @if (p.ownershipStatus) { <div class="meta-item"><small>Ownership</small><strong>{{ p.ownershipStatus }}</strong></div> }
+              @if (p.completionStatus) { <div class="meta-item"><small>Completion</small><strong>{{ p.completionStatus }}</strong></div> }
+            </div>
+          }
+
+          @if (p.isExactLocation || p.rentFrequency || p.referenceId || p.installmentsRemaining || p.monthlyInstallment) {
+            <div class="meta-grid">
+              <div class="meta-item"><small>📍 Exact location</small><strong>{{ p.isExactLocation ? 'Yes' : 'Approximate' }}</strong></div>
+              @if (p.rentFrequency) { <div class="meta-item"><small>🗓 Rent frequency</small><strong>{{ p.rentFrequency }}</strong></div> }
+              @if (p.referenceId) { <div class="meta-item"><small># Reference</small><strong>{{ p.referenceId }}</strong></div> }
+              @if (p.installmentsRemaining) { <div class="meta-item"><small>💰 Installments left</small><strong>{{ p.installmentsRemaining }}</strong></div> }
+              @if (p.monthlyInstallment) { <div class="meta-item"><small>📌 Monthly installment</small><strong>{{ display.money(p.monthlyInstallment, p.listingType) }}</strong></div> }
+            </div>
+          }
+
+          @if (p.isGym || p.isSwimmingPool || p.isSauna || p.isJacuzzi || p.isBbq || p.isKidsPlayArea || p.isPrayerRoom || p.isServantQuarters || p.isPetsAllowed || p.isIntercom || p.isElevator || p.isPowerBackup) {
+            <div class="meta-grid">
+              @if (p.isGym) { <div class="meta-item">🏋️<strong>Gym</strong></div> }
+              @if (p.isSwimmingPool) { <div class="meta-item">🏊<strong>Swimming pool</strong></div> }
+              @if (p.isSauna) { <div class="meta-item">🧖<strong>Sauna</strong></div> }
+              @if (p.isJacuzzi) { <div class="meta-item">♨️<strong>Jacuzzi</strong></div> }
+              @if (p.isBbq) { <div class="meta-item">🍖<strong>BBQ</strong></div> }
+              @if (p.isKidsPlayArea) { <div class="meta-item">🧸<strong>Kids play area</strong></div> }
+              @if (p.isPrayerRoom) { <div class="meta-item">🕌<strong>Prayer room</strong></div> }
+              @if (p.isServantQuarters) { <div class="meta-item">🫧<strong>Servant quarters</strong></div> }
+              @if (p.isPetsAllowed) { <div class="meta-item">🐾<strong>Pets allowed</strong></div> }
+              @if (p.isIntercom) { <div class="meta-item">📞<strong>Intercom</strong></div> }
+              @if (p.isElevator) { <div class="meta-item">🛗<strong>Elevator</strong></div> }
+              @if (p.isPowerBackup) { <div class="meta-item">🔋<strong>Power backup</strong></div> }
+            </div>
+          }
+
           <h2>Description</h2>
           <p class="description">{{ p.description }}</p>
 
