@@ -120,6 +120,32 @@ export class PropertyDetail implements OnInit {
     return assetUrl(path);
   }
 
+  addedLabel(): string {
+    const p = this.property();
+    if (!p) return '';
+    const days = Math.floor((Date.now() - new Date(p.createdAt).getTime()) / 86400000);
+    if (days < 30) return `Added ${days}d ago`;
+    return `Added ${Math.floor(days / 30)}mo ago`;
+  }
+
+  shareUrl(): string {
+    return window.location.origin + '/property/' + this.property()?.id;
+  }
+
+  shareWhatsApp(): void {
+    window.open(`https://wa.me/?text=${encodeURIComponent('Check this property: ' + (this.property()?.title ?? ''))}`, '_blank');
+  }
+
+  shareFacebook(): void {
+    window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(this.shareUrl())}`, '_blank');
+  }
+
+  shareNative(): void {
+    if (navigator.share) {
+      navigator.share({ title: this.property()?.title, url: this.shareUrl() });
+    }
+  }
+
   mapUrl(): SafeResourceUrl {
     const p = this.property();
     if (!p) return this.sanitizer.bypassSecurityTrustResourceUrl('about:blank');

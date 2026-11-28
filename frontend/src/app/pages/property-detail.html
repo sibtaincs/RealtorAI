@@ -82,7 +82,7 @@
               <h1>{{ p.title }}
                 @if (p.isTrusted) { <span class="trust-badge">✅ Verified listing</span> }
               </h1>
-              <p class="location">📍 {{ p.address }} · 📄 {{ p.verifiedDocuments }}/{{ p.totalDocuments }} documents verified</p>
+              <p class="location">📍 {{ p.address }} · 📄 {{ p.verifiedDocuments }}/{{ p.totalDocuments }} documents verified · 📅 {{ addedLabel() }}</p>
               @if (p.agentId) { <p class="agent-link"><a [routerLink]="['/agent', p.agentId]">👤 Agent profile dekhein</a></p> }
             </div>
             <div class="price">{{ display.money(p.price, p.listingType) }}</div>
@@ -92,6 +92,11 @@
               [class.active]="shortlist.isFavorite(p.id)"
               (click)="shortlist.toggle(p.id)"
             >{{ shortlist.isFavorite(p.id) ? '❤️ Saved' : '♡ Save home' }}</button>
+            <div class="share-row">
+              <button type="button" class="share-btn" (click)="shareWhatsApp()">WhatsApp</button>
+              <button type="button" class="share-btn" (click)="shareFacebook()">Facebook</button>
+              <button type="button" class="share-btn" (click)="shareNative()">Share</button>
+            </div>
           </div>
 
           <div class="specs">
