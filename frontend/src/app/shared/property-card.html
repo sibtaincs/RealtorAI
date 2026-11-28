@@ -5,6 +5,7 @@
     <div class="thumb">
       @if (p.imageUrls.length > 0) {
         <img [src]="imageUrl(p.imageUrls[0])" [alt]="p.title" loading="lazy" />
+        <span class="photo-count">{{ p.imageUrls.length }}</span>
       } @else {
         <div class="no-image">No image available</div>
       }

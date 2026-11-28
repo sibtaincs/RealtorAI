@@ -931,6 +931,9 @@ namespace RealEstateAI.Api.Data.Migrations
                     b.Property<string>("ElectricityBackup")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("FloorPlanUrlsJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Flooring")
                         .HasColumnType("nvarchar(max)");
 
@@ -985,6 +988,9 @@ namespace RealEstateAI.Api.Data.Migrations
                         .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("VideoUrlsJson")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("View")
                         .HasColumnType("nvarchar(max)");

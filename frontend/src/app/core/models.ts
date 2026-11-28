@@ -16,6 +16,8 @@ export interface PropertyDto {
   areaMarla: number | null;
   areaSqFt: number | null;
   imageUrls: string[];
+  videoUrls: string[];
+  floorPlanUrls: string[];
   isFeatured: boolean;
   createdAt: string;
   verifiedDocuments: number;
@@ -85,6 +87,8 @@ export interface PropertyInput {
   areaMarla: number | null;
   areaSqFt: number | null;
   imageUrls: string[];
+  videoUrls: string[];
+  floorPlanUrls: string[];
   isFeatured: boolean;
   plotNumber?: string | null;
   isReadyForPossession?: boolean;

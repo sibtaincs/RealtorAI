@@ -103,7 +103,7 @@ public sealed class AlertDeliveryTests
     private static PropertyDto Property(int id) => new(
         id, $"House {id}", "Test listing", 5_000_000m, "House", "Sale", "Active",
         "Lahore", "DHA", "Test address", 0, 0, 5, 4, 10, null,
-        Array.Empty<string>(), false, DateTime.UtcNow);
+        Array.Empty<string>(), Array.Empty<string>(), Array.Empty<string>(), false, DateTime.UtcNow);
 
     private sealed class FakeEmailSender : IEmailSender
     {

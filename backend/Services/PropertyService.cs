@@ -43,6 +43,8 @@ public class PropertyService : IPropertyService
         p.AreaMarla,
         p.AreaSqFt,
         ParseImages(p.ImageUrlsJson),
+        ParseImages(p.VideoUrlsJson),
+        ParseImages(p.FloorPlanUrlsJson),
         p.IsFeatured,
         p.CreatedAt,
         verified,
@@ -202,6 +204,8 @@ public class PropertyService : IPropertyService
             AreaMarla = input.AreaMarla,
             AreaSqFt = input.AreaSqFt,
             ImageUrlsJson = JsonSerializer.Serialize(input.ImageUrls ?? Array.Empty<string>()),
+            VideoUrlsJson = JsonSerializer.Serialize(input.VideoUrls ?? Array.Empty<string>()),
+            FloorPlanUrlsJson = JsonSerializer.Serialize(input.FloorPlanUrls ?? Array.Empty<string>()),
             IsFeatured = input.IsFeatured,
             AgentId = agentId,
             PlotNumber = input.PlotNumber,
@@ -258,6 +262,8 @@ public class PropertyService : IPropertyService
         entity.AreaMarla = input.AreaMarla;
         entity.AreaSqFt = input.AreaSqFt;
         entity.ImageUrlsJson = JsonSerializer.Serialize(input.ImageUrls ?? Array.Empty<string>());
+        entity.VideoUrlsJson = JsonSerializer.Serialize(input.VideoUrls ?? Array.Empty<string>());
+        entity.FloorPlanUrlsJson = JsonSerializer.Serialize(input.FloorPlanUrls ?? Array.Empty<string>());
         entity.IsFeatured = input.IsFeatured;
         entity.PlotNumber = input.PlotNumber;
         entity.IsReadyForPossession = input.IsReadyForPossession;

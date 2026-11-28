@@ -21,6 +21,8 @@ const property: PropertyDto = {
   areaMarla: 10,
   areaSqFt: 2250,
   imageUrls: ['https://example.com/house.jpg'],
+  videoUrls: [],
+  floorPlanUrls: [],
   isFeatured: false,
   createdAt: '2026-01-01T00:00:00Z',
   verifiedDocuments: 2,

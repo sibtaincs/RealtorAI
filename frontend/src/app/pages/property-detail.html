@@ -9,6 +9,9 @@
     <div class="detail-grid">
       <div class="main-col">
         <div class="gallery">
+          <div class="gallery-head">
+            <span class="photo-count">📷 {{ p.imageUrls.length }}</span>
+          </div>
           @if (p.imageUrls.length > 0) {
             <img class="hero-image" [src]="imageUrl(p.imageUrls[activeImage()])" [alt]="p.title" loading="lazy" />
             @if (p.imageUrls.length > 1) {
@@ -28,6 +31,48 @@
             <div class="hero-image no-image">No images available</div>
           }
         </div>
+
+        @if (p.videoUrls.length > 0) {
+          <div class="panel video-gallery">
+            <div class="video-head">
+              <h2>📹 Property Video Tour</h2>
+              <span class="count-badge">{{ p.videoUrls.length }}</span>
+            </div>
+            <div class="video-player">
+              <video class="hero-video" [src]="videoUrl(p.videoUrls[activeVideo()])" controls poster="imageUrl(p.imageUrls[0] || '')" loading="lazy"></video>
+              @if (p.videoUrls.length > 1) {
+                <div class="video-thumbs">
+                  @for (vid of p.videoUrls; track vid; let i = $index) {
+                    <img
+                      [src]="videoThumb(i)"
+                      [class.active]="i === activeVideo()"
+                      (click)="activeVideo.set(i)"
+                      alt="video thumbnail"
+                      loading="lazy"
+                    />
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        @if (p.floorPlanUrls.length > 0) {
+          <div class="panel floor-plans">
+            <div class="floor-head">
+              <h2>📐 Floor Plans</h2>
+              <span class="count-badge">{{ p.floorPlanUrls.length }}</span>
+            </div>
+            <div class="floor-grid">
+              @for (plan of p.floorPlanUrls; track plan; let i = $index) {
+                <div class="floor-card">
+                  <img [src]="floorPlanUrl(plan)" [alt]="'Floor plan ' + (i + 1)" loading="lazy" />
+                  <span class="floor-label">Floor Plan {{ i + 1 }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
 
         <div class="panel overview">
           <div class="title-row">

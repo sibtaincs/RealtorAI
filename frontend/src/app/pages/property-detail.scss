@@ -129,3 +129,41 @@
 .agent-link { margin: 4px 0 0; font-size: .84rem; a { color: var(--primary); } }
 
 .empty { text-align: center; padding: 50px; color: #64748b; }
+
+.gallery-head {
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+  background: #fff; border-bottom: 1px solid var(--line);
+  font-size: .85rem; color: #475569; font-weight: 700;
+}
+.photo-count {
+  background: #f1f5f9; color: #475569; border-radius: 20px; padding: 3px 10px; font-size: .72rem;
+}
+
+.video-gallery {
+  margin-bottom: 20px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #000;
+}
+.video-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; color: #fff;
+  h2 { margin: 0; font-size: 1.1rem; }
+}
+.count-badge { background: rgba(255,255,255,.15); color: #fff; border-radius: 20px; padding: 3px 10px; font-size: .72rem; border: 1px solid rgba(255,255,255,.3); }
+.video-player { width: 100%; height: 300px; background: #000; display: flex; align-items: center; justify-content: center;
+  video { width: 100%; height: 100%; object-fit: cover; }
+  .video-thumbs { position: absolute; bottom: 0; left: 0; right: 0; height: 72px; background: #fff; display: flex; gap: 6px; padding: 6px; overflow-x: auto;
+    img { width: 92px; height: 64px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: .65; border: 2px solid transparent; }
+    img.active { opacity: 1; border-color: var(--primary); }
+  }
+}
+
+.floor-plans { margin-bottom: 20px; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+.floor-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;
+  h2 { margin: 0; font-size: 1.15rem; }
+}
+.floor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; padding: 16px; }
+.floor-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; position: relative; }
+.floor-card img { width: 100%; height: 160px; object-fit: cover; display: block; }
+.floor-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,.6); color: #fff; font-size: .78rem; text-align: center; padding: 6px; }
+
+@media (max-width: 600px) {
+  .hero-image { height: 240px; }
+  .video-player { height: 220px; }
+}

@@ -9,8 +9,11 @@ public interface IImageService
 
 public class ImageService : IImageService
 {
-    private static readonly string[] Allowed =
+    private static readonly string[] AllowedImages =
         { ".jpg", ".jpeg", ".png", ".webp", ".gif" };
+
+    private static readonly string[] AllowedVideos =
+        { ".mp4", ".webm", ".mov" };
 
     private const long MaxBytes = 5 * 1024 * 1024;
 
@@ -27,11 +30,11 @@ public class ImageService : IImageService
             throw new ArgumentException("No file was uploaded.");
 
         if (file.Length > MaxBytes)
-            throw new ArgumentException("Image must be 5 MB or smaller.");
+            throw new ArgumentException("File must be 5 MB or smaller.");
 
         var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
-        if (!Allowed.Contains(extension))
-            throw new ArgumentException("Only JPG, PNG, WEBP and GIF images are allowed.");
+        if (!AllowedImages.Contains(extension) && !AllowedVideos.Contains(extension))
+            throw new ArgumentException("Only JPG, PNG, WEBP, GIF images and MP4, WEBM, MOV videos are allowed.");
 
         // WebRootPath is tied to the content root, not the process working directory,
         // so uploads always land where UseStaticFiles() can serve them from.

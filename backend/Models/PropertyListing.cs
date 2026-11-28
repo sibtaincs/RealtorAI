@@ -44,6 +44,12 @@ public class PropertyListing
     // JSON array of image URLs to keep the schema simple for MVP.
     public string? ImageUrlsJson { get; set; }
 
+    // JSON array of video URLs (property tours).
+    public string? VideoUrlsJson { get; set; }
+
+    // JSON array of floor plan image URLs.
+    public string? FloorPlanUrlsJson { get; set; }
+
     public bool IsFeatured { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

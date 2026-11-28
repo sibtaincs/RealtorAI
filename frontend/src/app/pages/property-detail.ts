@@ -42,6 +42,8 @@ export class PropertyDetail implements OnInit {
   loading = signal(true);
   error = signal('');
   activeImage = signal(0);
+  activeVideo = signal(0);
+  activeFloorPlan = signal(0);
   risk = signal<RiskReport | null>(null);
   approvedReviews = signal<Review[]>([]);
 
@@ -68,7 +70,7 @@ export class PropertyDetail implements OnInit {
 
     this.properties.get(id).subscribe({
       next: p => {
-        const listing = { ...p, imageUrls: p.imageUrls.map(assetUrl) };
+        const listing = { ...p, imageUrls: p.imageUrls.map(assetUrl), videoUrls: p.videoUrls.map(assetUrl), floorPlanUrls: p.floorPlanUrls.map(assetUrl) };
         this.property.set(listing);
         this.shortlist.viewed(id);
         this.seo.setProperty(listing);
@@ -100,6 +102,21 @@ export class PropertyDetail implements OnInit {
   }
 
   imageUrl(path: string): string {
+    return assetUrl(path);
+  }
+
+  videoUrl(path: string): string {
+    return assetUrl(path);
+  }
+
+  videoThumb(i: number): string {
+    const p = this.property();
+    const urls = p?.imageUrls ?? [];
+    const n = urls.length || 1;
+    return this.imageUrl(urls[Math.min(i, n - 1)] ?? '');
+  }
+
+  floorPlanUrl(path: string): string {
     return assetUrl(path);
   }
 

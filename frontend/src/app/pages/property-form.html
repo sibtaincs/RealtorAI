@@ -120,7 +120,7 @@
         <div class="field full">
           <label>Property photos</label>
           <label class="upload-box">
-            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple (change)="onFilesSelected($event)" hidden />
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple (change)="onFilesSelected($event, 'photos')" hidden />
             <span>{{ uploading() ? 'Uploading...' : '📷 Choose photos (max 8, 5 MB each)' }}</span>
           </label>
           @if (uploadError()) { <span class="error">{{ uploadError() }}</span> }
@@ -138,6 +138,42 @@
 
           <input type="text" [(ngModel)]="imageUrlsText" placeholder="Ya image URLs comma separated daalein" />
           <span class="hint">Photos directly server par save hoti hain — URLs bhi chalte hain.</span>
+        </div>
+
+        <div class="field full">
+          <label>Property videos (tours)</label>
+          <label class="upload-box">
+            <input type="file" accept="video/mp4,video/webm,video/quicktime" multiple (change)="onFilesSelected($event, 'videos')" hidden />
+            <span>{{ uploading() ? 'Uploading...' : '📹 Choose videos (max 4, 5 MB each)' }}</span>
+          </label>
+          @if (uploadedVideoPaths().length > 0) {
+            <div class="upload-preview">
+              @for (path of uploadedVideoPaths(); track path) {
+                <div class="thumb-wrap">
+                  <video [src]="previewUrl(path)" alt="uploaded property video" class="video-thumb"></video>
+                  <button type="button" class="thumb-remove" (click)="removeUploadedVideo(path)" aria-label="Remove video">✕</button>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="field full">
+          <label>Floor plans</label>
+          <label class="upload-box">
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple (change)="onFilesSelected($event, 'floorPlans')" hidden />
+            <span>{{ uploading() ? 'Uploading...' : '📐 Choose floor plans (max 6, 5 MB each)' }}</span>
+          </label>
+          @if (uploadedFloorPlanUrls().length > 0) {
+            <div class="upload-preview">
+              @for (path of uploadedFloorPlanUrls(); track path) {
+                <div class="thumb-wrap">
+                  <img [src]="previewUrl(path)" alt="uploaded floor plan" />
+                  <button type="button" class="thumb-remove" (click)="removeUploadedFloorPlan(path)" aria-label="Remove floor plan">✕</button>
+                </div>
+              }
+            </div>
+          }
         </div>
 
         <div class="field full check-row">

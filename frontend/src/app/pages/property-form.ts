@@ -94,6 +94,8 @@ export class PropertyForm implements OnInit {
     areaMarla: 5,
     areaSqFt: null,
     imageUrls: [],
+    videoUrls: [],
+    floorPlanUrls: [],
     isFeatured: false,
     plotNumber: '',
     isReadyForPossession: false,
@@ -117,6 +119,8 @@ export class PropertyForm implements OnInit {
   uploading = signal(false);
   uploadError = signal('');
   uploadedPaths = signal<string[]>([]);
+  uploadedVideoPaths = signal<string[]>([]);
+  uploadedFloorPlanUrls = signal<string[]>([]);
   uploadBase = UPLOADS;
   error = signal('');
 
@@ -256,25 +260,35 @@ export class PropertyForm implements OnInit {
     });
   }
 
-  onFilesSelected(event: Event): void {
+  onFilesSelected(event: Event, kind: 'photos' | 'videos' | 'floorPlans'): void {
     const input = event.target as HTMLInputElement;
-    const files = Array.from(input.files ?? []).slice(0, 8);
-    if (files.length === 0) return;
+    const files = Array.from(input.files ?? []);
+    const allowed = kind === 'videos'
+      ? [/\.(mp4|webm|mov)$/i]
+      : [/\.(jpg|jpeg|png|webp|gif)$/i];
+    const images = files.filter(f => allowed.some(r => r.test(f.name))).slice(0, kind === 'photos' ? 8 : kind === 'videos' ? 4 : 6);
+    if (images.length === 0) return;
 
     this.uploading.set(true);
     this.uploadError.set('');
 
-    this.uploads.upload(files).subscribe({
+    this.uploads.upload(images).subscribe({
       next: results => {
         const paths = results
           .filter(r => !!r.url && !r.error)
           .map(r => r.url);
-        this.uploadedPaths.update(current => [...current, ...paths].slice(0, 8));
+        if (kind === 'photos') {
+          this.uploadedPaths.update(current => [...current, ...paths].slice(0, 8));
+        } else if (kind === 'videos') {
+          this.uploadedVideoPaths.update(current => [...current, ...paths].slice(0, 4));
+        } else {
+          this.uploadedFloorPlanUrls.update(current => [...current, ...paths].slice(0, 6));
+        }
         this.uploading.set(false);
         input.value = '';
       },
       error: () => {
-        this.uploadError.set('Upload nahi hua. Login check karein ya 5 MB se chhoti image try karein.');
+        this.uploadError.set('Upload nahi hua. Login check karein ya 5 MB se chhoti file try karein.');
         this.uploading.set(false);
         input.value = '';
       }
@@ -283,6 +297,14 @@ export class PropertyForm implements OnInit {
 
   removeUploaded(path: string): void {
     this.uploadedPaths.update(list => list.filter(p => p !== path));
+  }
+
+  removeUploadedVideo(path: string): void {
+    this.uploadedVideoPaths.update(list => list.filter(p => p !== path));
+  }
+
+  removeUploadedFloorPlan(path: string): void {
+    this.uploadedFloorPlanUrls.update(list => list.filter(p => p !== path));
   }
 
   previewUrl(path: string): string {
@@ -331,6 +353,8 @@ export class PropertyForm implements OnInit {
       .filter(Boolean);
 
     this.input.imageUrls = [...this.uploadedPaths(), ...linkedUrls];
+    this.input.videoUrls = [...this.uploadedVideoPaths()];
+    this.input.floorPlanUrls = [...this.uploadedFloorPlanUrls()];
 
     this.saving.set(true);
     this.error.set('');
