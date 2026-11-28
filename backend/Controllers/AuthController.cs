@@ -57,6 +57,7 @@ public class AuthController : ControllerBase
     }
 
     [AllowAnonymous]
+    [EnableRateLimiting("auth-login")]
     [HttpPost("forgot-password")]
     public async Task<IActionResult> ForgotPassword(ForgotPasswordDto input)
     {
@@ -65,26 +66,34 @@ public class AuthController : ControllerBase
         if (user is not null)
         {
             var token = await _users.GeneratePasswordResetTokenAsync(user);
-            await _email.SendAsync(
-                input.Email,
-                "RealEstateAI — Password reset code",
-                $"Assalam-o-Alaikum {user.FullName},\n\n" +
-                $"Your password reset code is: {token}\n" +
-                "Use this code on the reset password page to set a new password.\n" +
-                "If you didn't request this, you can safely ignore this email.\n\n" +
-                "— RealEstateAI"
-            );
+            try
+            {
+                await _email.SendAsync(
+                    input.Email,
+                    "RealEstateAI — Password reset code",
+                    $"Assalam-o-Alaikum {user.FullName},\n\n" +
+                    $"Your password reset code is: {token}\n" +
+                    "Use this code on the reset password page to set a new password.\n" +
+                    "If you didn't request this, you can safely ignore this email.\n\n" +
+                    "— RealEstateAI"
+                );
+            }
+            catch
+            {
+                // SMTP down or misconfigured: still return generic success to avoid enumeration.
+            }
         }
 
         return Ok(new { message = "If an account exists for this email, a reset code has been sent." });
     }
 
     [AllowAnonymous]
+    [EnableRateLimiting("auth-login")]
     [HttpPost("reset-password")]
     public async Task<IActionResult> ResetPassword(ResetPasswordDto input)
     {
         var user = await _users.FindByEmailAsync(input.Email);
-        if (user is null) return BadRequest(new { message = "Invalid request." });
+        if (user is null) return Ok(new { message = "If an account exists for this email, a reset code has been sent." });
 
         var result = await _users.ResetPasswordAsync(user, input.Token, input.Password);
         if (!result.Succeeded)
