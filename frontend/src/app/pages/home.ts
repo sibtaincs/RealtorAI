@@ -1,14 +1,16 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { PropertyService } from '../core/property.service';
 import { AiService } from '../core/ai.service';
 import { SavedSearchService } from '../core/saved-search.service';
+import { ShortlistService } from '../core/shortlist.service';
 import { AuthService } from '../core/auth.service';
 import { PropertyCard } from '../shared/property-card';
 import { PagedResult, PriceEstimate, PropertyDto, PropertyQuery } from '../core/models';
 import { DisplayService } from '../core/display.service';
 import { MasterDataService } from '../core/master-data.service';
+import { forkJoin } from 'rxjs';
 
 /** Minimal shape of the browser Web Speech API used for voice search. */
 interface FilterChip {
@@ -40,6 +42,7 @@ export class Home implements OnInit {
   auth = inject(AuthService);
   master = inject(MasterDataService);
   display = inject(DisplayService);
+  private shortlist = inject(ShortlistService);
 
   // filters
   search = '';
@@ -59,6 +62,12 @@ export class Home implements OnInit {
   loading = signal(true);
   error = signal('');
   filterError = signal('');
+
+  /** Properties with video tours, for the Video Tours section. */
+  videoTours = computed(() => this.result().items.filter(p => (p.videoUrls?.length ?? 0) > 0));
+
+  dailyFeed = signal<PropertyDto[]>([]);
+  private loadingDaily = signal(false);
 
   // AI price estimate
   estimateType = 'House';
@@ -81,6 +90,8 @@ export class Home implements OnInit {
   voiceError = signal('');
 
   ngOnInit(): void {
+    this.loadDailyFeed();
+
     const savedId = Number(this.route.snapshot.queryParamMap.get('saved'));
     if (savedId && this.auth.isLoggedIn()) {
       this.savedSearches.all().subscribe({
@@ -108,6 +119,20 @@ export class Home implements OnInit {
       return;
     }
     this.load();
+  }
+
+  /** Daily feed: recently viewed properties (user's search/visit history proxy). */
+  loadDailyFeed(): void {
+    const ids = this.shortlist.recent();
+    if (ids.length === 0) { this.dailyFeed.set([]); return; }
+    this.loadingDaily.set(true);
+    forkJoin(ids.map(id => this.properties.get(id))).subscribe({
+      next: results => {
+        this.dailyFeed.set(results.filter(r => !!r) as PropertyDto[]);
+        this.loadingDaily.set(false);
+      },
+      error: () => { this.dailyFeed.set([]); this.loadingDaily.set(false); }
+    });
   }
 
   load(): void {

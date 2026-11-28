@@ -189,4 +189,40 @@
       <button (click)="goTo(page + 1)" [disabled]="page === totalPages()">Next →</button>
     </div>
   }
+
+  @if (!loading() && !error() && videoTours().length > 0) {
+    <section class="wrap listing-section">
+      <div class="section-head">
+        <div>
+          <h2>🎬 Video Tours</h2>
+          <p>Video wali listings — tour dekhna.</p>
+        </div>
+      </div>
+      <div class="video-tours">
+        @for (p of videoTours(); track p.id) {
+          <a class="video-tour-card" [routerLink]="['/property', p.id]">
+            <span class="play-badge">▶️</span>
+            <strong>{{ p.title }}</strong>
+            <span>{{ p.city }} · {{ p.videoUrls.length }} video</span>
+          </a>
+        }
+      </div>
+    </section>
+  }
+
+  @if (dailyFeed().length > 0) {
+    <section class="wrap listing-section">
+      <div class="section-head">
+        <div>
+          <h2>📰 Daily Feed</h2>
+          <p>Aap ki recently dekhe gayi properties — daily picks.</p>
+        </div>
+      </div>
+      <div class="grid">
+        @for (p of dailyFeed(); track p.id) {
+          <app-property-card [property]="p" />
+        }
+      </div>
+    </section>
+  }
 </section>
