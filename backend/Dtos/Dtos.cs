@@ -127,6 +127,10 @@ public record RegisterDto(
 
 public record LoginDto(string Email, string Password);
 
+public record ForgotPasswordDto(string Email);
+
+public record ResetPasswordDto(string Email, string Token, string Password);
+
 public record AuthResponseDto(
     string Id,
     string Token,

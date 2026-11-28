@@ -36,6 +36,8 @@ export const en: Record<TranslationKey, string> = {
   'footer.properties': 'Properties',
   'footer.post': 'Post Property',
   'footer.agentLogin': 'Agent Login',
+  'footer.privacy': 'Privacy Policy',
+  'footer.terms': 'Terms & Conditions',
   'pwa.install': 'Install app',
   'lang.switch': 'Roman Urdu'
 };

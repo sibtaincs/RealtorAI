@@ -45,6 +45,7 @@
       <button class="btn-primary submit" type="submit" [disabled]="busy()">
         {{ busy() ? 'Please wait...' : mode() === 'login' ? 'Login' : 'Create Account' }}
       </button>
+      <p class="forgot-link">Bhul gaye password? <a routerLink="/forgot-password">Reset karein</a></p>
     </form>
 
     <div class="demo-note">

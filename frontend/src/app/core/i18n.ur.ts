@@ -34,6 +34,8 @@ export const ur = {
   'footer.properties': 'Properties',
   'footer.post': 'Post Property',
   'footer.agentLogin': 'Agent Login',
+  'footer.privacy': 'Privacy Policy',
+  'footer.terms': 'Shartein wa Sharait',
   'pwa.install': 'App install karein',
   'lang.switch': 'English'
 } as const;

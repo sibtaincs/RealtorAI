@@ -25,6 +25,16 @@ export class AuthService {
     }).pipe(tap(res => this.save(res)));
   }
 
+  forgotPassword(email: string) {
+    return this.http.post<{ message: string }>(`${API}/auth/forgot-password`, { email });
+  }
+
+  resetPassword(email: string, token: string, password: string) {
+    return this.http.post<{ message: string }>(`${API}/auth/reset-password`, {
+      email, token, password
+    });
+  }
+
   logout(): void {
     localStorage.removeItem('reai_token');
     localStorage.removeItem('reai_user');

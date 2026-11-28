@@ -14,11 +14,13 @@ public class AuthController : ControllerBase
 {
     private readonly UserManager<ApplicationUser> _users;
     private readonly ITokenService _tokens;
+    private readonly IEmailSender _email;
 
-    public AuthController(UserManager<ApplicationUser> users, ITokenService tokens)
+    public AuthController(UserManager<ApplicationUser> users, ITokenService tokens, IEmailSender email)
     {
         _users = users;
         _tokens = tokens;
+        _email = email;
     }
 
     [HttpPost("register")]
@@ -52,6 +54,43 @@ public class AuthController : ControllerBase
             return Unauthorized(new { message = "Invalid email or password." });
 
         return Ok(await BuildAuthResponse(user));
+    }
+
+    [AllowAnonymous]
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordDto input)
+    {
+        // Always return success to avoid email enumeration.
+        var user = await _users.FindByEmailAsync(input.Email);
+        if (user is not null)
+        {
+            var token = await _users.GeneratePasswordResetTokenAsync(user);
+            await _email.SendAsync(
+                input.Email,
+                "RealEstateAI — Password reset code",
+                $"Assalam-o-Alaikum {user.FullName},\n\n" +
+                $"Your password reset code is: {token}\n" +
+                "Use this code on the reset password page to set a new password.\n" +
+                "If you didn't request this, you can safely ignore this email.\n\n" +
+                "— RealEstateAI"
+            );
+        }
+
+        return Ok(new { message = "If an account exists for this email, a reset code has been sent." });
+    }
+
+    [AllowAnonymous]
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword(ResetPasswordDto input)
+    {
+        var user = await _users.FindByEmailAsync(input.Email);
+        if (user is null) return BadRequest(new { message = "Invalid request." });
+
+        var result = await _users.ResetPasswordAsync(user, input.Token, input.Password);
+        if (!result.Succeeded)
+            return BadRequest(new { errors = result.Errors.Select(e => e.Description).ToList() });
+
+        return Ok(new { message = "Password reset kar diya gaya. Naye password se login karein." });
     }
 
     [Authorize]
