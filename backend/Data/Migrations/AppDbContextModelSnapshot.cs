@@ -1045,6 +1045,12 @@ namespace RealEstateAI.Api.Data.Migrations
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
+                    b.Property<string>("Tier")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("TierPrice")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)

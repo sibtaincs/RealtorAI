@@ -60,6 +60,8 @@ export interface PropertyDto {
   isIntercom?: boolean;
   isElevator?: boolean;
   isPowerBackup?: boolean;
+  tier?: string | null;
+  tierPrice?: number | null;
 }
 
 export interface NearbyFacilityDto {
@@ -157,6 +159,8 @@ export interface PropertyInput {
   isIntercom?: boolean;
   isElevator?: boolean;
   isPowerBackup?: boolean;
+  tier?: string | null;
+  tierPrice?: number | null;
 }
 
 export interface LeadDto {

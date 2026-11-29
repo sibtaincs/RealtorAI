@@ -52,6 +52,7 @@
   h1 { margin: 10px 0 4px; font-size: 1.7rem; }
   .location { color: #64748b; margin: 0; font-size: .9rem; }
   .price { font-size: 1.7rem; font-weight: 800; color: var(--primary); white-space: nowrap; }
+  .tier-badge { font-size: .78rem; font-weight: 700; color: var(--primary); background: #ecfdf5; border: 1px solid #a7f3d0; padding: 5px 10px; border-radius: 999px; margin-left: 10px; white-space: nowrap; }
 
   .fav-detail {
     align-self: center;

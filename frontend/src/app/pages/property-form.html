@@ -291,6 +291,18 @@
           <label>Monthly installment (PKR)</label>
           <input type="number" [(ngModel)]="input.monthlyInstallment" />
         </div>
+        <div class="field">
+          <label>Tier</label>
+          <select [(ngModel)]="input.tier">
+            <option [ngValue]="null">None</option>
+            <option [ngValue]="'Superhot'">Superhot</option>
+            <option [ngValue]="'Titanium Plus'">Titanium Plus</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tier price (PKR)</label>
+          <input type="number" [(ngModel)]="input.tierPrice" />
+        </div>
         <div class="field full">
           <label>Structured amenities</label>
           <div class="amenity-grid">

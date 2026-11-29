@@ -86,7 +86,9 @@ public class PropertyService : IPropertyService
         p.IsPetsAllowed,
         p.IsIntercom,
         p.IsElevator,
-        p.IsPowerBackup);
+        p.IsPowerBackup,
+        p.Tier,
+        p.TierPrice);
 
     public async Task<PagedResultDto<PropertyDto>> GetAsync(PropertyQueryDto query)
     {
@@ -265,7 +267,9 @@ public class PropertyService : IPropertyService
             IsPetsAllowed = input.IsPetsAllowed,
             IsIntercom = input.IsIntercom,
             IsElevator = input.IsElevator,
-            IsPowerBackup = input.IsPowerBackup
+            IsPowerBackup = input.IsPowerBackup,
+            Tier = input.Tier,
+            TierPrice = input.TierPrice
         };
 
         _db.Properties.Add(entity);
@@ -345,6 +349,8 @@ public class PropertyService : IPropertyService
         entity.IsIntercom = input.IsIntercom;
         entity.IsElevator = input.IsElevator;
         entity.IsPowerBackup = input.IsPowerBackup;
+        entity.Tier = input.Tier;
+        entity.TierPrice = input.TierPrice;
 
         await _db.SaveChangesAsync();
         return ToDto(entity);

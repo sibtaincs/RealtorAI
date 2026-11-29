@@ -86,6 +86,7 @@
               @if (p.agentId) { <p class="agent-link"><a [routerLink]="['/agent', p.agentId]">👤 Agent profile dekhein</a></p> }
             </div>
             <div class="price">{{ display.money(p.price, p.listingType) }}</div>
+            @if (p.tier) { <div class="tier-badge">🏷️ {{ p.tier }} — {{ display.money(p.tierPrice ?? 0, p.listingType) }}</div> }
             <button
               type="button"
               class="fav-detail"

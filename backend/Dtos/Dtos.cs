@@ -64,7 +64,9 @@ public record PropertyDto(
     bool IsPetsAllowed = false,
     bool IsIntercom = false,
     bool IsElevator = false,
-    bool IsPowerBackup = false);
+    bool IsPowerBackup = false,
+    string? Tier = null,
+    decimal? TierPrice = null);
 
 public record PropertyInputDto(
     string Title,
@@ -121,7 +123,9 @@ public record PropertyInputDto(
     bool IsPetsAllowed = false,
     bool IsIntercom = false,
     bool IsElevator = false,
-    bool IsPowerBackup = false);
+    bool IsPowerBackup = false,
+    string? Tier = null,
+    decimal? TierPrice = null);
 
 public record PropertyQueryDto(
     string? Search,

@@ -65,6 +65,10 @@ public class PropertyListing
     public int? InstallmentsRemaining { get; set; }
     public decimal? MonthlyInstallment { get; set; }
 
+    // Tiered pricing (rental tiers like Superhot / Titanium Plus).
+    public string? Tier { get; set; }
+    public decimal? TierPrice { get; set; }
+
     // JSON array of image URLs to keep the schema simple for MVP.
     public string? ImageUrlsJson { get; set; }
 
