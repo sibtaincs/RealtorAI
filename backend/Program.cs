@@ -82,6 +82,7 @@ builder.Services.AddSingleton<RequestMetrics>();
 // Application services
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IPropertyService, PropertyService>();
+builder.Services.AddScoped<NearbyService>();
 builder.Services.AddScoped<ILeadService, LeadService>();
 builder.Services.AddScoped<IAiService, AiService>();
 builder.Services.AddScoped<IImageService, ImageService>();

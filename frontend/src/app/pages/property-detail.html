@@ -152,6 +152,20 @@
           <p class="hint">Approximate location: {{ p.latitude }}, {{ p.longitude }}</p>
         </div>
 
+        @if (nearby().length > 0) {
+          <section class="panel nearby">
+            <h2>🧭 Nearby Facilities</h2>
+            @for (group of facilityGroups(); track group.category) {
+              <h3>{{ group.category }}</h3>
+              <ul>
+                @for (f of group.items; track f.name) {
+                  <li>{{ f.name }} — {{ f.distanceKm | number: '1.0-1' }} km</li>
+                }
+              </ul>
+            }
+          </section>
+        }
+
         @if (risk(); as r) {
           <section class="panel market-check" [class]="'panel market-check risk-' + r.label.toLowerCase()">
             <div class="market-head">

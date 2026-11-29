@@ -62,6 +62,15 @@ export interface PropertyDto {
   isPowerBackup?: boolean;
 }
 
+export interface NearbyFacilityDto {
+  category: string;
+  name: string;
+  address: string;
+  distanceKm: number;
+  lat?: number | null;
+  lon?: number | null;
+}
+
 export interface PagedResult<T> {
   items: T[];
   total: number;

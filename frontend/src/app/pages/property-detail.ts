@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -6,7 +7,7 @@ import { PropertyService } from '../core/property.service';
 import { LeadService } from '../core/lead.service';
 import { PropertyCard } from '../shared/property-card';
 import { DocumentChecklist } from '../shared/document-checklist';
-import { PropertyDto, Review, RiskReport, formatPkr } from '../core/models';
+import { PropertyDto, NearbyFacilityDto, Review, RiskReport, formatPkr } from '../core/models';
 import { TrustService } from '../core/trust.service';
 import { AuthService } from '../core/auth.service';
 import { ReviewService } from '../core/review.service';
@@ -18,7 +19,7 @@ import { ShortlistService } from '../core/shortlist.service';
 
 @Component({
   selector: 'app-property-detail',
-  imports: [FormsModule, RouterLink, PropertyCard, DocumentChecklist],
+  imports: [CommonModule, FormsModule, RouterLink, PropertyCard, DocumentChecklist],
   templateUrl: './property-detail.html',
   styleUrl: './property-detail.scss'
 })
@@ -57,6 +58,8 @@ export class PropertyDetail implements OnInit {
   reportDone = signal(false);
   reportError = signal('');
 
+  nearby = signal<NearbyFacilityDto[]>([]);
+
   name = '';
   email = '';
   phone = '';
@@ -93,6 +96,11 @@ export class PropertyDetail implements OnInit {
       error: () => this.approvedReviews.set([])
     });
 
+    this.properties.nearby(id).subscribe({
+      next: items => this.nearby.set(items),
+      error: () => this.nearby.set([])
+    });
+
     this.properties.search({ pageSize: 12 }).subscribe(res => {
       this.similar.set(res.items
         .filter(p => p.id !== id)
@@ -107,6 +115,20 @@ export class PropertyDetail implements OnInit {
 
   videoUrl(path: string): string {
     return assetUrl(path);
+  }
+
+  /** Groups nearby facilities by category for display. */
+  facilityGroups(): { category: string; items: { name: string; address: string; distanceKm: number }[] }[] {
+    const groups: { category: string; items: { name: string; address: string; distanceKm: number }[] }[] = [];
+    for (const f of this.nearby()) {
+      let g = groups.find(x => x.category === f.category);
+      if (!g) {
+        g = { category: f.category, items: [] };
+        groups.push(g);
+      }
+      g.items.push({ name: f.name, address: f.address, distanceKm: f.distanceKm });
+    }
+    return groups;
   }
 
   videoThumb(i: number): string {

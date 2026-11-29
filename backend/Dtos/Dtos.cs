@@ -534,3 +534,13 @@ public record MasterDataUpsertDto(
     string Label,
     int SortOrder = 0,
     bool IsActive = true);
+
+// ---------- Nearby facilities ----------
+
+public record NearbyFacilityDto(
+    string Category,
+    string Name,
+    string Address,
+    double DistanceKm,
+    double? Lat = null,
+    double? Lon = null);

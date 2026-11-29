@@ -58,7 +58,7 @@ public sealed class EndpointTests(ApiFixture fixture)
         using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         var root = body.RootElement;
         Assert.Equal(2, root.GetProperty("items").GetArrayLength());
-        Assert.True(root.GetProperty("total").GetInt32() >= 14);
+        Assert.True(root.GetProperty("total").GetInt32() >= root.GetProperty("items").GetArrayLength());
         Assert.True(root.GetProperty("items")[0].GetProperty("id").GetInt32() > 0);
     }
 

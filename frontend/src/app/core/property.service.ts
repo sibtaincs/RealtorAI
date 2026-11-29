@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { PagedResult, PropertyDto, PropertyInput, PropertyQuery } from './models';
 import { API } from './api';
+import { NearbyFacilityDto } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class PropertyService {
@@ -20,6 +21,10 @@ export class PropertyService {
 
   get(id: number): Observable<PropertyDto> {
     return this.http.get<PropertyDto>(`${API}/properties/${id}`);
+  }
+
+  nearby(id: number): Observable<NearbyFacilityDto[]> {
+    return this.http.get<NearbyFacilityDto[]>(`${API}/properties/${id}/nearby`);
   }
 
   create(input: PropertyInput): Observable<PropertyDto> {

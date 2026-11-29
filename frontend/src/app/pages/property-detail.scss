@@ -28,6 +28,12 @@
   background: #dcfce7; color: #15803d; padding: 4px 10px; border-radius: 999px; margin-left: 8px;
 }
 
+.nearby { margin-top: 22px; padding: 20px;
+  h2 { margin: 0 0 10px; font-size: 1.1rem; }
+  h3 { font-size: .95rem; margin: 14px 0 6px; color: #334155; }
+  ul { margin: 0; padding-left: 18px; li { margin: 4px 0; font-size: .88rem; color: #475569; } }
+}
+
 .market-check {
   margin-top: 22px; padding: 20px;
   .market-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;

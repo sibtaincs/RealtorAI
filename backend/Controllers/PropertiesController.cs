@@ -15,11 +15,13 @@ public class PropertiesController : ControllerBase
 {
     private readonly IPropertyService _service;
     private readonly UserManager<ApplicationUser> _users;
+    private readonly NearbyService _nearby;
 
-    public PropertiesController(IPropertyService service, UserManager<ApplicationUser> users)
+    public PropertiesController(IPropertyService service, UserManager<ApplicationUser> users, NearbyService nearby)
     {
         _service = service;
         _users = users;
+        _nearby = nearby;
     }
 
     [HttpGet]
@@ -31,6 +33,15 @@ public class PropertiesController : ControllerBase
     {
         var result = await _service.GetByIdAsync(id);
         return result is null ? NotFound() : Ok(result);
+    }
+
+    [HttpGet("{id:int}/nearby")]
+    public async Task<IActionResult> Nearby(int id)
+    {
+        var property = await _service.GetByIdAsync(id);
+        if (property is null) return NotFound();
+        var facilities = _nearby.GetNearby(property.City, property.Latitude, property.Longitude);
+        return Ok(facilities);
     }
 
     [Authorize]
