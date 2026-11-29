@@ -7,6 +7,10 @@
     <a routerLink="/" class="btn-light">← Back to search</a>
   </div>
 
+  @if (picked(); as p) {
+    <p class="hint">Map click: lat {{ p.lat }}, lng {{ p.lng }}</p>
+  }
+
   <div class="filters panel">
     <label>
       City

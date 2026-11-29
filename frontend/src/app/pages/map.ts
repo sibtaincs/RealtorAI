@@ -29,6 +29,7 @@ export class MapPage implements AfterViewInit, OnDestroy {
   error = signal('');
   city = this.route.snapshot.queryParamMap.get('city') ?? '';
   listingType = '';
+  picked = signal<{ lat: number; lng: number } | null>(null);
 
   async ngAfterViewInit(): Promise<void> {
     const L = await import('leaflet');
@@ -39,6 +40,9 @@ export class MapPage implements AfterViewInit, OnDestroy {
     }).addTo(this.map);
     this.markers = L.layerGroup().addTo(this.map);
     this.map.on('moveend', () => void this.load());
+    this.map.on('click', (e: { latlng: { lat: number; lng: number } }) => {
+      this.picked.set({ lat: e.latlng.lat, lng: e.latlng.lng });
+    });
     await this.load();
   }
 
