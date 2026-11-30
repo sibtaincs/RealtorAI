@@ -42,7 +42,7 @@ export class AdminContent implements OnInit {
   load(): void {
     this.content.all().subscribe({
       next: items => this.items.set(items),
-      error: () => this.error.set('Content load nahi hua.')
+      error: () => this.error.set('Content failed to load.')
     });
   }
 
@@ -106,11 +106,11 @@ export class AdminContent implements OnInit {
       try {
         payload = JSON.parse(this.rawDraft());
       } catch {
-        this.error.set('JSON valid nahi hai.');
+        this.error.set('Invalid JSON.');
         return;
       }
       if (!payload || Array.isArray(payload) || typeof payload !== 'object') {
-        this.error.set('JSON object hona chahiye.');
+        this.error.set('JSON object required.');
         return;
       }
     } else {
@@ -119,7 +119,7 @@ export class AdminContent implements OnInit {
         if (field.required) {
           const value = payload[field.name];
           if (value === null || value === undefined || value === '') {
-            this.error.set(`${field.label} required hai.`);
+            this.error.set(`${field.label} is required.`);
             return;
           }
         }
@@ -144,7 +144,7 @@ export class AdminContent implements OnInit {
       },
       error: (err) => {
         this.busy.set(false);
-        this.error.set(err?.error?.error || 'Save fail ho gaya.');
+        this.error.set(err?.error?.error || 'Save failed.');
       }
     });
   }
@@ -159,7 +159,7 @@ export class AdminContent implements OnInit {
       },
       error: () => {
         this.busy.set(false);
-        this.error.set('Delete fail ho gaya.');
+        this.error.set('Delete failed.');
       }
     });
   }

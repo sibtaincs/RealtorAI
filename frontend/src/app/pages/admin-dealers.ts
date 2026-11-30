@@ -27,7 +27,7 @@ export class AdminDealers implements OnInit {
     this.error.set('');
     this.dealers.list(this.status()).subscribe({
       next: items => this.items.set(items),
-      error: () => this.error.set('Dealers load nahi huye.')
+      error: () => this.error.set('Failed to load dealers.')
     });
   }
 
@@ -40,7 +40,7 @@ export class AdminDealers implements OnInit {
     this.busy.set(true);
     this.dealers.approve(id).subscribe({
       next: () => { this.busy.set(false); this.message.set('Dealer approved.'); this.load(); },
-      error: () => { this.busy.set(false); this.error.set('Approve fail ho gaya.'); }
+      error: () => { this.busy.set(false); this.error.set('Approve failed.'); }
     });
   }
 
@@ -48,7 +48,7 @@ export class AdminDealers implements OnInit {
     this.busy.set(true);
     this.dealers.reject(id).subscribe({
       next: () => { this.busy.set(false); this.message.set('Dealer rejected.'); this.load(); },
-      error: () => { this.busy.set(false); this.error.set('Reject fail ho gaya.'); }
+      error: () => { this.busy.set(false); this.error.set('Reject failed.'); }
     });
   }
 
@@ -56,7 +56,7 @@ export class AdminDealers implements OnInit {
     this.busy.set(true);
     this.dealers.verifyKyc(id).subscribe({
       next: () => { this.busy.set(false); this.message.set('KYC verified, dealer approved.'); this.load(); },
-      error: () => { this.busy.set(false); this.error.set('KYC verify fail ho gaya.'); }
+      error: () => { this.busy.set(false); this.error.set('KYC verify failed.'); }
     });
   }
 }

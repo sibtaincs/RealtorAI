@@ -51,7 +51,7 @@ export class Leads implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Leads load nahi hue.');
+        this.error.set('Failed to load leads.');
         this.loading.set(false);
       }
     });
@@ -95,14 +95,14 @@ export class Leads implements OnInit {
   generateAiReply(lead: LeadDto): void {
     this.generatingReply.set(true);
     this.expanded.set(lead.id);
-    this.followUpService.aiReply(lead.id, lead.message || 'Property available hai?').subscribe({
+    this.followUpService.aiReply(lead.id, lead.message || 'Is property available?').subscribe({
       next: item => {
         this.followUps.update(list => [item, ...list]);
         this.generatedLink.set(item.externalUrl ?? '');
         this.generatingReply.set(false);
       },
       error: () => {
-        this.error.set('AI reply generate nahi hua. API check karein.');
+        this.error.set('Failed to generate AI reply. Check API.');
         this.generatingReply.set(false);
       }
     });
@@ -115,9 +115,8 @@ export class Leads implements OnInit {
     else if (digits.length === 10 && digits.startsWith('3')) digits = '92' + digits;
     if (!digits.startsWith('92')) return '';
 
-    const message = `Assalam-o-Alaikum ${lead.name}! Shukriya aapki inquiry ke liye. ` +
-      `Main RealEstate AI agent hoon — ${lead.propertyTitle ?? 'our properties'} ke bare mein ` +
-      `aapko similar options aur site visit ka time bhej sakta hoon.`;
+    const message = `Hello ${lead.name}! Thank you for your inquiry. ` +
+      `I am your RealEstate AI agent — I can send you similar options and site visit timings for ${lead.propertyTitle ?? 'our properties'}.`;
 
     return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
   }

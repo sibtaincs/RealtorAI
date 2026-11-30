@@ -2,18 +2,18 @@
   @if (!auth.isLoggedIn()) {
     <div class="panel gate">
       <h1>Agent login required</h1>
-      <p>Property post karne ke liye pehle login ya register karein.</p>
+      <p>Login or register to post a property.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else if (!auth.isApproved()) {
     <div class="panel gate">
       <h1>Approval pending</h1>
-      <p>Aapka dealer account admin approval ke liye pending hai. Approve hone ke baad property post kar sakenge.</p>
+      <p>Your dealer account is pending admin approval. You can post properties after approval.</p>
     </div>
   } @else {
     <div class="form-head">
       <h1>{{ editingId() ? 'Edit Property' : 'Post a New Property' }}</h1>
-      <p>Sabse aasan raasta: neeche AI Copilot ko kuch bata dein — baaki form khud bhar dega.</p>
+      <p>The easiest way: tell the AI Copilot below what you know — the rest of the form fills itself.</p>
     </div>
 
     <!-- AI Listing Copilot -->
@@ -22,11 +22,11 @@
         <h2>✨ AI Listing Copilot</h2>
         <span class="badge">Photo + notes → full listing</span>
       </div>
-      <p class="hint">Kuch bhi likhein — jaise "3 bed house, 5 marla, DHA Lahore, 2.2 crore, school ke pas". Photos pehle upload kar lein to AI unse bhi hints lega.</p>
-      <textarea [(ngModel)]="copilotNotes" placeholder="Apni property ke bare mein Roman Urdu ya English mein likhein..."></textarea>
+      <p class="hint">Add any details — like "3 bed house, 5 marla, DHA Lahore, 2.2 crore, near school". Upload photos first so AI gets hints.</p>
+      <textarea [(ngModel)]="copilotNotes" placeholder="Describe your property in English — e.g. 3 bed house, 5 marla, DHA Lahore, 2.2 crore"></textarea>
       <div class="copilot-actions">
         <button class="btn-primary" (click)="runCopilot()" [disabled]="generating()">
-          {{ generating() ? 'AI listing bana raha hai...' : '🚀 AI se listing banao' }}
+          {{ generating() ? 'AI is drafting the listing...' : '🚀 Generate listing with AI' }}
         </button>
         @if (generated()) {
           <span class="mode-pill">{{ generated()!.mode === 'ai' ? 'Real AI' : 'Local AI' }} mode</span>
@@ -34,7 +34,7 @@
       </div>
       @if (generated()) {
         <div class="generated-note">
-          ✅ Form bhar diya gaya — neeche review karein aur zaroorat ke mutabik edit karein.
+          ✅ Form filled — review below and edit as needed.
         </div>
       }
     </div>
@@ -114,7 +114,7 @@
               {{ describing() ? 'Writing...' : '✨ AI se likhein' }}
             </button>
           </label>
-          <textarea [(ngModel)]="input.description" placeholder="Property ke bare mein likhein ya AI se banayein..."></textarea>
+          <textarea [(ngModel)]="input.description" placeholder="Describe the property or let AI write it..."></textarea>
         </div>
 
         <div class="field full">
@@ -136,8 +136,8 @@
             </div>
           }
 
-          <input type="text" [(ngModel)]="imageUrlsText" placeholder="Ya image URLs comma separated daalein" />
-          <span class="hint">Photos directly server par save hoti hain — URLs bhi chalte hain.</span>
+          <input type="text" [(ngModel)]="imageUrlsText" placeholder="Or paste image URLs separated by commas" />
+          <span class="hint">Photos save directly to server — URLs are also used.</span>
         </div>
 
         <div class="field full">
@@ -179,7 +179,7 @@
         <div class="field full check-row">
           <label>
             <input type="checkbox" [(ngModel)]="input.isFeatured" />
-            Featured listing (home page pe top par dikhega)
+            Featured listing (shows on home page top)
           </label>
         </div>
 
@@ -346,18 +346,18 @@
       <div class="tool-panel">
         <div class="tool-head">
           <h3>💰 Sell-in-X-days Price Advisor</h3>
-          <span class="hint">Similar listings ke hisaab se</span>
+          <span class="hint">Similar listings</span>
         </div>
         <div class="tool-row">
-          <label>Kaise bechna hai?
+          <label>How do you sell?
             <select [(ngModel)]="targetDays">
-              <option [ngValue]="15">15 din mein (jaldi)</option>
-              <option [ngValue]="30">30 din mein</option>
-              <option [ngValue]="60">60 din mein (sabras se)</option>
+              <option [ngValue]="15">15 days (Fast track)</option>
+              <option [ngValue]="30">30 days</option>
+              <option [ngValue]="60">60 days (Extended)</option>
             </select>
           </label>
           <button class="btn-light" (click)="getPriceAdvice()" [disabled]="checkingPrice()">
-            {{ checkingPrice() ? 'Checking...' : 'Price advisor chalayein' }}
+            {{ checkingPrice() ? 'Checking...' : 'Run price advisor' }}
           </button>
         </div>
         @if (priceAdvice(); as pa) {
@@ -366,7 +366,7 @@
             <div class="advice-range">Range: {{ pkr(pa.low) }} – {{ pkr(pa.high) }}</div>
             <div class="advice-meta">{{ pa.confidence }} confidence · {{ pa.basis }}</div>
             <p class="advice-tip">{{ pa.advice }}</p>
-            <button class="btn-light small" (click)="applyAdvisedPrice()">Is price ko use karein</button>
+            <button class="btn-light small" (click)="applyAdvisedPrice()">Use this price</button>
           </div>
         }
       </div>
@@ -375,10 +375,10 @@
       <div class="tool-panel">
         <div class="tool-head">
           <h3>📊 Listing Quality Score</h3>
-          <span class="hint">Buyers ko achi listing pasand hai</span>
+          <span class="hint">Good listings attract more interest</span>
         </div>
         <button class="btn-light" (click)="checkQuality()" [disabled]="checkingQuality()">
-          {{ checkingQuality() ? 'Checking...' : 'Score check karein' }}
+          {{ checkingQuality() ? 'Checking...' : 'Check score' }}
         </button>
         @if (quality(); as q) {
           <div class="quality-result">
@@ -404,10 +404,10 @@
       <div class="tool-panel">
         <div class="tool-head">
           <h3>🛡️ Duplicate & Fraud Check</h3>
-          <span class="hint">Publish karne se pehle listing verify karein</span>
+          <span class="hint">Verify the listing before publishing</span>
         </div>
         <button class="btn-light" (click)="checkDuplicates()" [disabled]="checkingDuplicates()">
-          {{ checkingDuplicates() ? 'Checking...' : 'Listing check karein' }}
+          {{ checkingDuplicates() ? 'Checking...' : 'Check listing' }}
         </button>
         @if (duplicateCheck(); as d) {
           <div class="dup-result" [class]="'dup-result risk-' + d.risk.toLowerCase()">

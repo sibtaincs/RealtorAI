@@ -2,7 +2,7 @@
   <div class="head">
     <div>
       <h1>Explore on Map</h1>
-      <p>Map move karein — andar ki sab properties automatically refresh.</p>
+      <p>Move the map — nearby properties refresh automatically.</p>
     </div>
     <a routerLink="/" class="btn-light">← Back to search</a>
   </div>
@@ -38,7 +38,7 @@
       @if (loading()) {
         <p class="hint">Loading...</p>
       } @else if (items().length === 0) {
-        <p class="hint">Is area mein koi property nahi.</p>
+        <p class="hint">No properties in this area.</p>
       } @else {
         @for (p of items(); track p.id) {
           <a class="result" [routerLink]="['/property', p.id]">

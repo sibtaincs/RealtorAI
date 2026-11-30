@@ -1,6 +1,4 @@
-import { TranslationKey } from './i18n.ur';
-
-export const en: Record<TranslationKey, string> = {
+export const en = {
   'nav.properties': 'Properties',
   'nav.post': 'Post Property',
   'nav.map': 'Map',
@@ -38,6 +36,7 @@ export const en: Record<TranslationKey, string> = {
   'footer.agentLogin': 'Agent Login',
   'footer.privacy': 'Privacy Policy',
   'footer.terms': 'Terms & Conditions',
-  'pwa.install': 'Install app',
-  'lang.switch': 'Roman Urdu'
-};
+  'pwa.install': 'Install app'
+} as const;
+
+export type TranslationKey = keyof typeof en;

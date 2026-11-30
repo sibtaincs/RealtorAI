@@ -71,7 +71,7 @@ public class AuthController : ControllerBase
                 await _email.SendAsync(
                     input.Email,
                     "RealEstateAI — Password reset code",
-                    $"Assalam-o-Alaikum {user.FullName},\n\n" +
+                    $"Hello {user.FullName},\n\n" +
                     $"Your password reset code is: {token}\n" +
                     "Use this code on the reset password page to set a new password.\n" +
                     "If you didn't request this, you can safely ignore this email.\n\n" +

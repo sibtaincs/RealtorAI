@@ -2,7 +2,7 @@
   @if (!auth.isAdmin()) {
     <div class="panel gate">
       <h1>Admin access only</h1>
-      <p>Master data manage karne ke liye admin account se login karein.</p>
+      <p>Log in with an admin account to manage master data.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else {
@@ -23,7 +23,7 @@
     <section class="panel editor">
       <h2>{{ editingId() ? 'Edit' : 'Add' }} {{ kind() }} value</h2>
       @if (master.isFixed(kind())) {
-        <p class="hint">Is list ke system values fixed hain — sirf label, order aur active status badlein.</p>
+        <p class="hint">System values for this list are fixed — only label, order and active status can change.</p>
       }
       <div class="grid-form">
         <label class="field">Value
@@ -57,7 +57,7 @@
           </div>
         </div>
       } @empty {
-        <p class="hint">Is list ka abhi koi value nahi hai.</p>
+        <p class="hint">No values in this list yet.</p>
       }
     </section>
   }

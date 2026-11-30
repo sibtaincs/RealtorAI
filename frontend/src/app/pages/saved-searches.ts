@@ -39,7 +39,7 @@ export class SavedSearches implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Saved searches load nahi hue.');
+        this.error.set('Failed to load saved searches.');
         this.loading.set(false);
       }
     });
@@ -65,7 +65,7 @@ export class SavedSearches implements OnInit {
       next: saved => this.prefs.set(saved),
       error: () => {
         this.prefs.set(current);
-        this.error.set('Alert preferences save nahi hue.');
+        this.error.set('Failed to save alert preferences.');
       }
     });
   }
@@ -80,8 +80,8 @@ export class SavedSearches implements OnInit {
     this.service.run(item.id).subscribe({
       next: res => {
         this.notice.set(res.newMatches > 0
-          ? `${res.newMatches} naye matches mile — notification bhej diya gaya.`
-          : 'Abhi koi naya match nahi.');
+          ? `${res.newMatches} new matches found — notification sent.`
+          : 'No new matches yet.');
       }
     });
   }

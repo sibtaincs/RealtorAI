@@ -269,7 +269,7 @@ public class AiService : IAiService
                 _ => 12_000_000m
             };
             if (input.AreaMarla is > 0) basePrice *= input.AreaMarla.Value / 5m;
-            basis = "Market baseline (abhi close comparables nahi hain)";
+            basis = "Market baseline (no close comparables yet)";
         }
 
         var multiplier = input.TargetDays switch
@@ -286,9 +286,9 @@ public class AiService : IAiService
 
         var advice = input.TargetDays switch
         {
-            <= 15 => "Jaldi sell ke liye price market se thoda neeche rakhein. Photos aur verified documents turant add karein — isse buyers ka trust badhta hai.",
-            <= 30 => "Ye price market ke mutabik hai. 5 achi photos + Registry verification ke saath listing 30 din mein sell hone ke strong imkaan hai.",
-            _ => "Aap thoda upar price try kar sakte hain, lekin response slow ho sakta hai. Agar 2 hafte mein calls na aayein to price 3–5% kam karein."
+            <= 15 => "For a fast sell, price slightly below market. Add photos and verified documents right away — it builds buyer trust.",
+            <= 30 => "This price is market-aligned. With 5 good photos plus registry verification, selling within 30 days is a strong move.",
+            _ => "You can try pricing slightly above. Response may be slower though. If no calls come in 2 weeks, lower price by 3–5%."
         };
 
         return new SellPriceResponseDto(recommended, low, high, input.TargetDays, confidence, basis, advice);
@@ -305,17 +305,17 @@ public class AiService : IAiService
 
         checks.Add(Check("Strong title", 15,
             title.Length >= 15 && (title.Contains(city, StringComparison.OrdinalIgnoreCase) || locality.Length > 0),
-            "City/type ke saath 15+ characters ka clear title likhein."));
+            "Write a clear 15+ character title including city/type."));
 
         checks.Add(Check("Description", 20,
             description.Length >= 120,
-            "Kam se kam 120 characters likhein — nearby amenities, condition aur selling point batayein."));
+            "Write at least 120 characters — nearby amenities, condition aur selling point batayein."));
 
         checks.Add(Check("Photos", 20,
             images >= 5,
             images >= 3
-                ? "Front, bedrooms, kitchen, bathroom aur balcony ki 2 aur photos add karein."
-                : "Kam se kam 5 clear photos upload karein — listings zyada click leti hain."));
+                ? "Add 2 more photos"
+                : "Upload at least 5 clear photos — listings with photos get more clicks."));
 
         decimal estimate = 0;
         try
@@ -362,7 +362,7 @@ public class AiService : IAiService
         if (!string.IsNullOrWhiteSpace(_apiKey))
         {
             var reply = await CallModelAsync(
-                "You are the WhatsApp assistant for a Pakistani real estate agency. Reply in friendly Roman Urdu, " +
+                "You are the WhatsApp assistant for a Pakistani real estate agency. Reply in friendly English, " +
                 "max 80 words. Use ONLY the listings provided. Never invent facts. Ask one clear next step (site visit / budget / phone).",
                 $"Buyer ne WhatsApp par likha: \"{input.Message}\"\n\nAvailable listings:\n{context}");
 
@@ -371,11 +371,11 @@ public class AiService : IAiService
         }
 
         var localReply = selected.Count == 0
-            ? "Assalam-o-Alaikum! Main RealEstate AI agent hoon. Aap city, budget aur property type bata dein — main aapko 3 best options bhej dunga."
-            : "Assalam-o-Alaikum! 👋 Main RealEstate AI agent hoon. Aapki requirement ke mutabik ye options hain:\n" +
+            ? "Hello! I am the RealEstate AI agent. Tell me your city, budget and property type — I will send you 3 best options."
+            : "Hello! 👋 I am the RealEstate AI agent. Here are options based on your requirements:\n" +
               string.Join("\n", selected.Take(3).Select(p =>
                   $"• {p.Title} — {FormatPkr(p.Price, p.ListingType)} ({p.Locality}, {p.City})")) +
-              "\n\nKoi pasand aaye to site visit ka time bata dein — main arrange kar dunga.";
+              "\n\nTell me which one you like — I will arrange a site visit.";
 
         return new WhatsAppReplyDto(localReply, ids.Take(3).ToArray());
     }

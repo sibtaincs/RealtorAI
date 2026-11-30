@@ -34,11 +34,11 @@ export class Login {
   private validate(): boolean {
     const errors: { fullName?: string; email?: string; password?: string } = {};
     const email = this.email.trim();
-    if (!email) errors.email = 'Email required hai.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Valid email enter karein.';
-    if (!this.password) errors.password = 'Password required hai.';
-    else if (this.password.length < 6) errors.password = 'Password kam az kam 6 characters ka hona chahiye.';
-    if (this.mode() === 'register' && !this.fullName.trim()) errors.fullName = 'Full name required hai.';
+    if (!email) errors.email = 'Email is required.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter a valid email.';
+    if (!this.password) errors.password = 'Password is required.';
+    else if (this.password.length < 6) errors.password = 'Password must be at least 6 characters.';
+    if (this.mode() === 'register' && !this.fullName.trim()) errors.fullName = 'Full name is required.';
     this.fieldErrors.set(errors);
     return Object.keys(errors).length === 0;
   }
@@ -57,13 +57,13 @@ export class Login {
       next: res => {
         this.busy.set(false);
         if (res.approvalStatus === 'Pending') {
-          this.info.set('Account pending admin approval hai. Login ho gaya, lekin property posting approval ke baad enable hogi.');
+          this.info.set('Account pending admin approval. Login succeeded, but property posting will be enabled after approval.');
         }
         const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/';
         this.router.navigateByUrl(returnUrl);
       },
       error: err => {
-        this.error.set(err?.error?.message ?? err?.error?.errors?.[0] ?? 'Login/register fail ho gaya. Dobara try karein.');
+        this.error.set(err?.error?.message ?? err?.error?.errors?.[0] ?? 'Login or registration failed. Please try again.');
         this.busy.set(false);
       }
     });

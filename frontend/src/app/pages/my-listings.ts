@@ -53,7 +53,7 @@ export class MyListings implements OnInit {
     };
     this.properties.search(query).subscribe({
       next: res => { this.result.set(res); this.loading.set(false); },
-      error: () => { this.error.set('Listings load nahi huye.'); this.loading.set(false); }
+      error: () => { this.error.set('Failed to load listings.'); this.loading.set(false); }
     });
   }
 
@@ -63,10 +63,10 @@ export class MyListings implements OnInit {
   next(): void { const r = this.result(); if (r && this.page * this.pageSize < r.total) { this.page++; this.load(); } }
 
   deleteListing(id: number): void {
-    if (!confirm('Is listing ko delete karein?')) return;
+    if (!confirm('Delete this listing?')) return;
     this.properties.delete(id).subscribe({
       next: () => this.load(),
-      error: () => this.error.set('Delete fail ho gaya.')
+      error: () => this.error.set('Delete failed.')
     });
   }
 

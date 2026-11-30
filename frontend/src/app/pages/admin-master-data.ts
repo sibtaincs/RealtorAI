@@ -36,7 +36,7 @@ export class AdminMasterData implements OnInit {
   load(): void {
     this.master.load().subscribe({
       next: items => this.items.set(items),
-      error: () => this.error.set('Master data load nahi hua.')
+      error: () => this.error.set('Failed to load master data.')
     });
   }
 
@@ -72,7 +72,7 @@ export class AdminMasterData implements OnInit {
 
   save(): void {
     if (!this.draft.value.trim()) {
-      this.error.set('Value required hai.');
+      this.error.set('Value is required.');
       return;
     }
     this.busy.set(true);
@@ -93,7 +93,7 @@ export class AdminMasterData implements OnInit {
       },
       error: () => {
         this.busy.set(false);
-        this.error.set('Save fail ho gaya. Fixed values ka label hi badla ja sakta hai.');
+        this.error.set('Save failed. Only the label of a fixed value can change.');
       }
     });
   }
@@ -108,7 +108,7 @@ export class AdminMasterData implements OnInit {
       },
       error: () => {
         this.busy.set(false);
-        this.error.set('Delete fail ho gaya. Fixed values deactivate karein.');
+        this.error.set('Delete failed. Deactivate fixed values.');
       }
     });
   }

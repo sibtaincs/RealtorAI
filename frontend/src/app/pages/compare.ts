@@ -47,7 +47,7 @@ export class Compare implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Compare load nahi hua.');
+        this.error.set('Failed to load compare.')
         this.loading.set(false);
       }
     });

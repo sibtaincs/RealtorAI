@@ -192,7 +192,7 @@ export class PropertyForm implements OnInit {
   /** AI Listing Copilot: turns short notes + uploaded photos into a full listing. */
   runCopilot(): void {
     if (!this.copilotNotes.trim() && this.uploadedPaths().length === 0) {
-      this.error.set('Kuch likhein ya pehle photos upload karein — AI tab listing banayega.');
+      this.error.set('Add some notes or upload photos first — AI will draft the listing.');
       return;
     }
 
@@ -220,7 +220,7 @@ export class PropertyForm implements OnInit {
         this.generating.set(false);
       },
       error: () => {
-        this.error.set('AI copilot abhi available nahi hai. Khud fields bhar lein.');
+        this.error.set('AI copilot is not available yet. Fill in the fields manually.');
         this.generating.set(false);
       }
     });
@@ -248,7 +248,7 @@ export class PropertyForm implements OnInit {
         this.checkingQuality.set(false);
       },
       error: () => {
-        this.error.set('Quality score abhi check nahi ho paaya.');
+        this.error.set('Quality score could not be checked yet.');
         this.checkingQuality.set(false);
       }
     });
@@ -269,7 +269,7 @@ export class PropertyForm implements OnInit {
         this.checkingPrice.set(false);
       },
       error: () => {
-        this.error.set('Price advice abhi available nahi hai.');
+        this.error.set('Price advice is not available yet.');
         this.checkingPrice.set(false);
       }
     });
@@ -283,7 +283,7 @@ export class PropertyForm implements OnInit {
   /** Duplicate/fraud check against live listings before publishing. */
   checkDuplicates(): void {
     if (!this.input.title || this.input.price <= 0) {
-      this.error.set('Duplicate check ke liye title aur price zaroori hain.');
+      this.error.set('Duplicate check requires title and price.');
       return;
     }
 
@@ -304,7 +304,7 @@ export class PropertyForm implements OnInit {
         this.checkingDuplicates.set(false);
       },
       error: () => {
-        this.error.set('Duplicate check abhi available nahi hai.');
+        this.error.set('Duplicate check is not available yet.');
         this.checkingDuplicates.set(false);
       }
     });
@@ -338,7 +338,7 @@ export class PropertyForm implements OnInit {
         input.value = '';
       },
       error: () => {
-        this.uploadError.set('Upload nahi hua. Login check karein ya 5 MB se chhoti file try karein.');
+        this.uploadError.set('Upload failed. Check login or try a file under 5 MB.');
         this.uploading.set(false);
         input.value = '';
       }
@@ -363,7 +363,7 @@ export class PropertyForm implements OnInit {
 
   generateDescription(): void {
     if (!this.input.title) {
-      this.error.set('Pehle title likhein, phir AI description banayega.');
+      this.error.set('Please add a title first, then AI will draft the description.');
       return;
     }
 
@@ -385,7 +385,7 @@ export class PropertyForm implements OnInit {
         this.describing.set(false);
       },
       error: () => {
-        this.error.set('AI description abhi available nahi hai. Khud likhein.');
+        this.error.set('AI description is not available yet. Write it yourself.');
         this.describing.set(false);
       }
     });
@@ -393,7 +393,7 @@ export class PropertyForm implements OnInit {
 
   save(): void {
     if (!this.input.title || !this.input.locality || this.input.price <= 0) {
-      this.error.set('Title, locality aur price zaroori hain.');
+      this.error.set('Title, locality and price are required.');
       return;
     }
 
@@ -418,7 +418,7 @@ export class PropertyForm implements OnInit {
         this.router.navigate(['/property', p.id]);
       },
       error: () => {
-        this.error.set('Property save nahi hui. Login check karein ya API running hai?');
+        this.error.set('Property was not saved. Check login or API status?');
         this.saving.set(false);
       }
     });

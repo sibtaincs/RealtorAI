@@ -3,7 +3,7 @@
     <div class="brand">🏠 RealEstate<span>AI</span></div>
     <h1>{{ mode() === 'login' ? 'Agent Login' : 'Create Agent Account' }}</h1>
     <p class="sub">
-      {{ mode() === 'login' ? 'Properties post karne aur leads dekhne ke liye login karein.' : 'Naya agent account banayein — free mein.' }}
+      {{ mode() === 'login' ? 'Login to post properties and view leads.' : 'Create a new agent account — free.' }}
     </p>
 
     <div class="tabs">
@@ -45,7 +45,7 @@
       <button class="btn-primary submit" type="submit" [disabled]="busy()">
         {{ busy() ? 'Please wait...' : mode() === 'login' ? 'Login' : 'Create Account' }}
       </button>
-      <p class="forgot-link">Bhul gaye password? <a routerLink="/forgot-password">Reset karein</a></p>
+      <p class="forgot-link">Forgot your password? <a routerLink="/forgot-password">Reset it</a></p>
     </form>
 
     <div class="demo-note">

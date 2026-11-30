@@ -8,18 +8,11 @@ describe('I18nService', () => {
     TestBed.configureTestingModule({});
   });
 
-  it('defaults to Roman Urdu and toggles to English', () => {
+  it('is English only', () => {
     const i18n = TestBed.inject(I18nService);
 
-    expect(i18n.lang()).toBe('ur');
-    expect(i18n.t('notif.empty')).toContain('Abhi');
-    expect(document.documentElement.lang).toBe('ur-Latn');
-
-    i18n.toggle();
-
     expect(i18n.lang()).toBe('en');
-    expect(i18n.t('notif.empty')).toContain('no notifications');
-    expect(localStorage.getItem('reai_lang')).toBe('en');
+    expect(i18n.t('notif.empty')).toBe('You have no notifications yet.');
     expect(document.documentElement.lang).toBe('en');
   });
 });

@@ -2,14 +2,14 @@
   @if (!auth.isLoggedIn()) {
     <div class="panel gate">
       <h1>Agent workspace</h1>
-      <p>Dashboard dekhne ke liye apne agent account se login karein.</p>
+      <p>Log in with your agent account to view the dashboard.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else {
     <div class="head">
       <div>
         <h1>Agent Dashboard</h1>
-        <p>Aaj ka overview — leads, response time aur listing quality.</p>
+        <p>Today's overview — leads, response time and listing quality.</p>
       </div>
       <a routerLink="/leads" class="head-link">Full leads inbox →</a>
     </div>
@@ -51,7 +51,7 @@
         <div class="section-head">
           <div>
             <h2>Priority leads</h2>
-            <p>Score ke hisaab se sorted — pehle hot leads call karein.</p>
+            <p>Sorted by score — call hottest leads first.</p>
           </div>
           <div class="filters">
             @for (t of temperatures; track t) {
@@ -65,7 +65,7 @@
         @if (loading()) {
           <p class="hint">Loading leads...</p>
         } @else if (leads().length === 0) {
-          <p class="hint">Is filter mein koi lead nahi.</p>
+          <p class="hint">No leads in this filter.</p>
         } @else {
           <div class="table-wrap">
             <table>
@@ -97,11 +97,11 @@
         <div class="section-head">
           <div>
             <h2>Listing performance</h2>
-            <p>Inquiries aur document verification status.</p>
+            <p>Inquiries and document verification status.</p>
           </div>
         </div>
         @if (listings().length === 0) {
-          <p class="hint">Abhi koi listing nahi.</p>
+          <p class="hint">No listings yet.</p>
         } @else {
           <div class="table-wrap">
             <table>

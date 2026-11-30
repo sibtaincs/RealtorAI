@@ -39,11 +39,11 @@ public class WhatsAppService : IWhatsAppService
             : $"{property.Title} ({AiService.FormatPkr(property.Price, property.ListingType)}) in {property.Locality}, {property.City}";
 
         var message =
-            $"Assalam-o-Alaikum {lead.Name}! 👋\n\n" +
-            $"Shukriya aapki inquiry ke liye. Aap ne {propertyText} mein dilchaspi dikhai hai.\n\n" +
-            "Main RealEstate AI agent hoon. Main aapko similar properties, price details aur site visit ka time bhej sakta hoon. " +
-            "Aap apna pasandida time batayein?\n\n" +
-            "(Agar ye message galat number par aaya hai to ignore kar dein.)";
+            $"Hello {lead.Name}! 👋\n\n" +
+            $"Thank you for your inquiry. You expressed interest in {propertyText}.\n\n" +
+            "I am the RealEstate AI agent. I can send you similar properties, price details and site visit timing. " +
+            "Please share your preferred time.\n\n" +
+            "(If this message went to the wrong number, please ignore it.)";
 
         if (!string.IsNullOrWhiteSpace(_phoneNumberId) && !string.IsNullOrWhiteSpace(_accessToken))
         {

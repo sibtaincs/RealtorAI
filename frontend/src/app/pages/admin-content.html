@@ -2,7 +2,7 @@
   @if (!auth.isAdmin()) {
     <div class="panel gate">
       <h1>Admin access only</h1>
-      <p>Content manage karne ke liye admin account se login karein.</p>
+      <p>Log in with an admin account to manage content.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else {
@@ -71,7 +71,7 @@
           </div>
         </div>
       } @empty {
-        <p class="hint">Is kind ka abhi koi item nahi hai.</p>
+        <p class="hint">No items in this category yet.</p>
       }
     </section>
   }

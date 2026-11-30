@@ -180,7 +180,7 @@ export class PropertyDetail implements OnInit {
   submitReview(): void {
     const p = this.property();
     if (!p || !this.reviewComment.trim()) {
-      this.reviewError.set('Comment likhna zaroori hai.');
+      this.reviewError.set('Comment is required.');
       return;
     }
     this.reviewSending.set(true);
@@ -194,7 +194,7 @@ export class PropertyDetail implements OnInit {
         this.reviewSending.set(false);
       },
       error: () => {
-        this.reviewError.set('Review submit nahi hui. Dobara try karein.');
+        this.reviewError.set('Review was not submitted. Please try again.');
         this.reviewSending.set(false);
       }
     });
@@ -203,7 +203,7 @@ export class PropertyDetail implements OnInit {
   submitReport(): void {
     const p = this.property();
     if (!p || !this.reportReason.trim()) {
-      this.reportError.set('Reason likhna zaroori hai.');
+      this.reportError.set('Reason is required.');
       return;
     }
     this.reportSending.set(true);
@@ -217,7 +217,7 @@ export class PropertyDetail implements OnInit {
         this.reportSending.set(false);
       },
       error: () => {
-        this.reportError.set('Report submit nahi hua. Dobara try karein.');
+        this.reportError.set('Report was not submitted. Please try again.');
         this.reportSending.set(false);
       }
     });
@@ -226,7 +226,7 @@ export class PropertyDetail implements OnInit {
   sendInquiry(): void {
     const p = this.property();
     if (!p || !this.name || !this.email || !this.phone) {
-      this.formError.set('Naam, email aur phone number zaroori hain.');
+      this.formError.set('Name, email and phone number are required.');
       return;
     }
 
@@ -244,7 +244,7 @@ export class PropertyDetail implements OnInit {
         this.sending.set(false);
       },
       error: () => {
-        this.formError.set('Inquiry send nahi hui. Dobara try karein.');
+        this.formError.set('Inquiry was not sent. Please try again.');
         this.sending.set(false);
       }
     });

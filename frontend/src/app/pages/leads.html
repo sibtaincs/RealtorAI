@@ -2,14 +2,14 @@
   @if (!auth.isAdmin()) {
     <div class="panel gate">
       <h1>Admin access only</h1>
-      <p>Leads dekhne ke liye admin account se login karein.</p>
+      <p>Log in with an agent account to view leads.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else {
     <div class="head">
       <div>
         <h1>Leads Inbox</h1>
-        <p>Aapki properties par aane wale inquiries.</p>
+        <p>Inquiries on your properties.</p>
       </div>
       <div class="head-controls">
         <div class="field filter-field">
@@ -31,8 +31,8 @@
       <div class="panel">Loading leads...</div>
     } @else if (leads().length === 0) {
       <div class="panel empty">
-        <h3>Abhi koi lead nahi</h3>
-        <p>Jaise hi koi property inquiry bhejega, yahan dikh jayega.</p>
+        <h3>No leads yet</h3>
+        <p>New property inquiries will show up here.</p>
       </div>
     } @else {
       <div class="panel table-wrap">
@@ -92,7 +92,7 @@
                     @if (loadingFollowUps()) {
                       <span class="hint">Loading history...</span>
                     } @else if (followUps().length === 0) {
-                      <span class="hint">Abhi koi follow-up nahi. "Generate message" dabayein.</span>
+                      <span class="hint">No follow-ups yet. Use "Generate message".</span>
                     } @else {
                       <div class="follow-list">
                         @for (f of followUps(); track f.id) {

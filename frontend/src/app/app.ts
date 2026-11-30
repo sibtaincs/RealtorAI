@@ -4,7 +4,7 @@ import { AuthService } from './core/auth.service';
 import { NotificationService } from './core/notification.service';
 import { NotificationItem } from './core/models';
 import { I18nService } from './core/i18n.service';
-import { TranslationKey } from './core/i18n.ur';
+import { TranslationKey } from './core/i18n.en';
 import { ChatWidget } from './shared/chat-widget';
 import { DisplayService } from './core/display.service';
 import { MasterDataService } from './core/master-data.service';

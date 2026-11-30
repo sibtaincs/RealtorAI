@@ -191,13 +191,13 @@
               <p>{{ r.comment }}</p>
             </div>
           } @empty {
-            <p class="hint">Is property par abhi koi approved review nahi hai.</p>
+            <p class="hint">No approved reviews on this property yet.</p>
           }
 
           @if (auth.isLoggedIn()) {
             <div class="review-forms">
               @if (reviewDone()) {
-                <p class="success">Review bhej diya gaya — approve hone par yahan dikhega.</p>
+                <p class="success">Review submitted — will appear here after approval.</p>
               } @else {
                 <h3>Review likhein</h3>
                 <div class="field">
@@ -212,32 +212,32 @@
                 </div>
                 <div class="field">
                   <label>Comment</label>
-                  <textarea [(ngModel)]="reviewComment" maxlength="2000" placeholder="Apna tajurba share karein"></textarea>
+                  <textarea [(ngModel)]="reviewComment" maxlength="2000" placeholder="Share your experience"></textarea>
                 </div>
                 @if (reviewError()) { <p class="error">{{ reviewError() }}</p> }
                 <button class="btn-primary" (click)="submitReview()" [disabled]="reviewSending()">
-                  {{ reviewSending() ? 'Bhej rahe hain...' : 'Submit review' }}
+                  {{ reviewSending() ? 'Sending...' : 'Submit review' }}
                 </button>
               }
 
               <div class="report-box">
-                <h3>Listing report karein</h3>
+                <h3>Report listing</h3>
                 @if (reportDone()) {
-                  <p class="success">Report admin ko bhej diya gaya. Shukriya.</p>
+                  <p class="success">Report sent to admin. Thank you.</p>
                 } @else {
                   <div class="field">
                     <label>Reason</label>
-                    <input type="text" [(ngModel)]="reportReason" maxlength="500" placeholder="Kya galat hai?" />
+                    <input type="text" [(ngModel)]="reportReason" maxlength="500" placeholder="What is wrong?" />
                   </div>
                   @if (reportError()) { <p class="error">{{ reportError() }}</p> }
                   <button class="mini-btn" (click)="submitReport()" [disabled]="reportSending()">
-                    {{ reportSending() ? 'Bhej rahe hain...' : 'Report listing' }}
+                    {{ reportSending() ? 'Sending...' : 'Report listing' }}
                   </button>
                 }
               </div>
             </div>
           } @else {
-            <p class="hint">Review ya report bhejne ke liye <a routerLink="/login">login</a> karein.</p>
+            <p class="hint">Login to submit a review or report.</p>
           }
         </section>
       </div>
@@ -247,15 +247,15 @@
           @if (sent()) {
             <div class="sent">
               <div class="check">✓</div>
-              <h3>Inquiry bhej diya gaya!</h3>
-              <p>Agent aap se jald rabta karega. Shukriya.</p>
+              <h3>Inquiry sent!</h3>
+              <p>Agent will reach out soon. Thank you.</p>
             </div>
           } @else {
-            <h3>Is property mein dilchaspi hai?</h3>
-            <p class="hint">AI agent ko message bhejein, aapko call ya email mil jayega.</p>
+            <h3>Is there a dispute on this property?</h3>
+            <p class="hint">Ask the AI agent — you will get a call or email.</p>
 
             <div class="field">
-              <label>Aapka naam</label>
+              <label>Your name</label>
               <input type="text" [(ngModel)]="name" placeholder="Full name" />
             </div>
             <div class="field">
@@ -274,14 +274,14 @@
             @if (formError()) { <p class="error">{{ formError() }}</p> }
 
             <button class="btn-primary send-btn" (click)="sendInquiry()" [disabled]="sending()">
-              {{ sending() ? 'Bhej rahe hain...' : 'Send Inquiry' }}
+              {{ sending() ? 'Sending...' : 'Send Inquiry' }}
             </button>
           }
         </div>
 
         <div class="panel price-note">
           <strong>💡 AI Price Check</strong>
-          <p>Is price ki fairness check karna hai? Chat widget mein poochhein: <em>"Is {{ format(p.price) }} ka price theek hai?"</em></p>
+          <p>Is the price fair? Ask in the chat widget: <em>"Is {{ format(p.price) }} the right price?"</em></p>
         </div>
       </aside>
     </div>

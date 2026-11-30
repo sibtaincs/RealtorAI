@@ -2,7 +2,7 @@
   <div class="docs-head">
     <div>
       <h2>📄 Document Verification</h2>
-      <p>Pakistani property transactions ke liye zaroori documents ki checklist.</p>
+      <p>Required documents checklist for Pakistani property transactions.</p>
     </div>
     <div class="progress-badge">{{ verifiedCount() }}/{{ items().length }} verified</div>
   </div>
@@ -13,7 +13,7 @@
     <div class="ocr-panel">
       <div class="ocr-head">
         <strong>📸 AI Document Scan</strong>
-        <span>Document ka photo upload karein — AI text padh kar checklist verify karega.</span>
+        <span>Upload a document photo — AI reads the text and verifies checklist items.</span>
       </div>
       <div class="ocr-actions">
         <label class="scan-btn">
@@ -31,7 +31,7 @@
         </div>
       }
       <details class="manual-scan">
-        <summary>OCR kaam na kare? Text paste karein</summary>
+        <summary>OCR not working? Paste the text</summary>
         <textarea rows="2" [(ngModel)]="scanText" placeholder="e.g. REGISTRY SALE DEED, CNIC, NOC, Agreement to sell, Token money receipt"></textarea>
         <button type="button" class="btn-light" (click)="scanFromText()" [disabled]="scanning()">Verify text</button>
       </details>
@@ -41,7 +41,7 @@
   @if (error()) { <p class="error">{{ error() }}</p> }
 
   @if (loading()) {
-    <p class="hint">Checklist load ho rahi hai...</p>
+    <p class="hint">Loading checklist...</p>
   } @else {
     <ul class="check-list">
       @for (item of items(); track item.id) {
@@ -63,17 +63,17 @@
           }
         </li>
       } @empty {
-        <li class="empty">Is property ke liye abhi checklist nahi hai.</li>
+        <li class="empty">No checklist for this property yet.</li>
       }
     </ul>
 
     @if (auth.isLoggedIn()) {
       <div class="add-row">
-        <input type="text" [(ngModel)]="newName" (keydown.enter)="add()" placeholder="Naya document add karein..." />
+        <input type="text" [(ngModel)]="newName" (keydown.enter)="add()" placeholder="Add new document..." />
         <button type="button" class="btn-light" (click)="add()" [disabled]="busy()">+ Add</button>
       </div>
     } @else {
-      <p class="hint">Verify karne ke liye <a routerLink="/login">agent login</a> karein.</p>
+      <p class="hint">Verify using <a routerLink="/login">agent login</a>.</p>
     }
   }
 </section>

@@ -213,7 +213,7 @@ public static class DbSeeder
         Add("listing-status", "Active", "Pending", "Sold", "Rented");
         Add("report-status", "Open", "Resolved", "Dismissed");
         Add("moderation-status", "Pending", "Approved", "Rejected");
-        AddLabeled("price-advisor-days", ("15", "15 din mein (jaldi)"), ("30", "30 din mein"), ("60", "60 din mein (sabras se)"));
+        AddLabeled("price-advisor-days", ("15", "15 days (Fast track)"), ("30", "30 days"), ("60", "60 days (Extended)"));
 
         return items;
     }

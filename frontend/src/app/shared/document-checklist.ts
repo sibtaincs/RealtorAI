@@ -45,7 +45,7 @@ export class DocumentChecklist implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Checklist load nahi hua.');
+        this.error.set('Failed to load checklist.');
         this.loading.set(false);
       }
     });
@@ -53,7 +53,7 @@ export class DocumentChecklist implements OnInit {
 
   toggle(item: DocumentItem): void {
     if (!this.auth.isLoggedIn()) {
-      this.error.set('Document verify karne ke liye agent login zaroori hai.');
+      this.error.set('Login required to verify documents.');
       return;
     }
     this.error.set('');
@@ -64,7 +64,7 @@ export class DocumentChecklist implements OnInit {
         this.busy.set(false);
       },
       error: () => {
-        this.error.set('Update nahi hua. Dobara try karein.');
+        this.error.set('Update failed. Please try again.');
         this.busy.set(false);
       }
     });
@@ -72,7 +72,7 @@ export class DocumentChecklist implements OnInit {
 
   add(): void {
     if (!this.auth.isLoggedIn()) {
-      this.error.set('Item add karne ke liye agent login zaroori hai.');
+      this.error.set('Login required to add items.');
       return;
     }
     if (!this.newName.trim()) return;
@@ -86,7 +86,7 @@ export class DocumentChecklist implements OnInit {
         this.busy.set(false);
       },
       error: () => {
-        this.error.set('Item add nahi hua.');
+        this.error.set('Item was not added.');
         this.busy.set(false);
       }
     });
@@ -107,31 +107,31 @@ export class DocumentChecklist implements OnInit {
     if (!file) return;
 
     if (!this.auth.isLoggedIn()) {
-      this.error.set('Scan ke liye agent login zaroori hai.');
+      this.error.set('Login required to scan.');
       return;
     }
 
     this.scanning.set(true);
-    this.scanNotice.set('OCR model load ho raha hai... pehli baar thoda time lag sakta hai.');
+    this.scanNotice.set('Loading OCR model... first run may take a moment.');
     this.scanResult.set(null);
 
     try {
       const { createWorker } = await import('tesseract.js');
       const worker = await createWorker('eng');
-      this.scanNotice.set('Document padha ja raha hai...');
+      this.scanNotice.set('Reading document...');
       const { data } = await worker.recognize(file);
       await worker.terminate();
       this.sendForVerification(data.text);
     } catch {
       this.scanning.set(false);
-      this.scanNotice.set('OCR available nahi hai. Neeche text paste karke verify karein.');
+      this.scanNotice.set('OCR is not available. Paste text below to verify.');
     }
   }
 
   /** Manual fallback when OCR cannot run (e.g. offline on first load). */
   scanFromText(): void {
     if (!this.auth.isLoggedIn()) {
-      this.error.set('Scan ke liye agent login zaroori hai.');
+      this.error.set('Login required to scan.');
       return;
     }
     if (!this.scanText.trim()) return;
@@ -147,14 +147,14 @@ export class DocumentChecklist implements OnInit {
         this.scanText = '';
         this.scanning.set(false);
         this.scanNotice.set(result.newlyVerified > 0
-          ? `✅ ${result.newlyVerified} documents auto-verified ho gaye.`
+          ? `✅ ${result.newlyVerified} documents auto-verified.`
           : result.matched > 0
-            ? 'Document pehle se verified tha.'
-            : 'Is text se koi checklist item match nahi hua.');
+            ? 'Document was already verified.'
+            : 'No checklist item matched this text.');
       },
       error: () => {
         this.scanning.set(false);
-        this.scanNotice.set('Scan save nahi hua. Dobara try karein.');
+        this.scanNotice.set('Scan was not saved. Please try again.');
       }
     });
   }

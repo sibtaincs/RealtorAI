@@ -72,7 +72,7 @@ export class MapPage implements AfterViewInit, OnDestroy {
         void this.draw();
       },
       error: () => {
-        this.error.set('Map data load nahi hua.');
+        this.error.set('Failed to load map data.');
         this.loading.set(false);
       }
     });

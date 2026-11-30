@@ -131,10 +131,10 @@ public class AlertDeliveryService : IAlertDeliveryService
     {
         var lines = items.Take(3).Select(p =>
             $"• {p.Title} — {AiService.FormatPkr(p.Price, p.ListingType)}");
-        var extra = items.Count > 3 ? $"\nAur {items.Count - 3} properties hain." : "";
+        var extra = items.Count > 3 ? $"\nAnd {items.Count - 3} more properties." : "";
         var baseUrl = _config["Alerts:FrontendUrl"] ?? "http://localhost:4200";
 
-        return $"Assalam-o-Alaikum! Aapki saved search \"{search.Name}\" ke {items.Count} naye matches hain:\n\n" +
+        return $"New matches for saved search \"{search.Name}\": {items.Count} found.\n\n" +
                string.Join("\n", lines) + extra + $"\n\n{baseUrl}/?saved={search.Id}";
     }
 }

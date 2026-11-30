@@ -27,11 +27,11 @@ export class AdminReports implements OnInit {
   load(): void {
     this.moderation.pendingReviews().subscribe({
       next: items => this.pending.set(items),
-      error: () => this.error.set('Pending reviews load nahi hue.')
+      error: () => this.error.set('Failed to load pending reviews.')
     });
     this.moderation.openReports().subscribe({
       next: items => this.reports.set(items),
-      error: () => this.error.set('Open reports load nahi hue.')
+      error: () => this.error.set('Failed to load open reports.')
     });
   }
 
@@ -42,7 +42,7 @@ export class AdminReports implements OnInit {
         this.pending.update(items => items.filter(r => r.id !== id));
         this.working.set(null);
       },
-      error: () => { this.error.set('Review action fail ho gaya.'); this.working.set(null); }
+      error: () => { this.error.set('Review action failed.'); this.working.set(null); }
     });
   }
 
@@ -53,7 +53,7 @@ export class AdminReports implements OnInit {
         this.reports.update(items => items.filter(r => r.id !== id));
         this.working.set(null);
       },
-      error: () => { this.error.set('Report resolve nahi hua.'); this.working.set(null); }
+      error: () => { this.error.set('Failed to resolve report.'); this.working.set(null); }
     });
   }
 }

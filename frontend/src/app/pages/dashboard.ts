@@ -35,7 +35,7 @@ export class Dashboard implements OnInit {
     this.loading.set(true);
     this.dashboardService.summary().subscribe({
       next: value => this.summary.set(value),
-      error: () => this.error.set('Dashboard summary load nahi hua.')
+      error: () => this.error.set('Failed to load dashboard summary.')
     });
     this.dashboardService.listings().subscribe({
       next: value => this.listings.set(value)
@@ -55,7 +55,7 @@ export class Dashboard implements OnInit {
         this.loading.set(false);
       },
       error: () => {
-        this.error.set('Lead queue load nahi hua.');
+        this.error.set('Failed to load lead queue.');
         this.loading.set(false);
       }
     });

@@ -166,7 +166,7 @@ export class Home implements OnInit {
   apply(): void {
     this.filterError.set('');
     if (this.minPrice !== null && this.maxPrice !== null && this.minPrice > this.maxPrice) {
-      this.filterError.set('Min price, max price se bada nahi ho sakta.');
+      this.filterError.set('Min price cannot be greater than max price.');
       return;
     }
     this.page = 1;
@@ -240,7 +240,7 @@ export class Home implements OnInit {
 
   saveSearch(): void {
     if (!this.auth.isLoggedIn()) {
-      this.saveNotice.set('Save karne ke liye pehle login karein.');
+      this.saveNotice.set('Please login to save searches.');
       return;
     }
     this.saveNotice.set('');
@@ -262,12 +262,12 @@ export class Home implements OnInit {
 
     this.savedSearches.create(name, query, true).subscribe({
       next: () => {
-        this.saveNotice.set('✅ Search save ho gaya. Nayi properties par alert milega.');
+        this.saveNotice.set('✅ Search saved. You will get alerts for new properties.');
         this.saveName = '';
         this.savingSearch.set(false);
       },
       error: () => {
-        this.saveNotice.set('Save nahi hua. Dobara try karein.');
+        this.saveNotice.set('Save failed. Please try again.');
         this.savingSearch.set(false);
       }
     });
@@ -281,7 +281,7 @@ export class Home implements OnInit {
     };
     const Recognition = browserWindow.SpeechRecognition || browserWindow.webkitSpeechRecognition;
     if (!Recognition) {
-      this.voiceError.set('Is browser voice search support nahi karta. Chrome ya Edge use karein.');
+      this.voiceError.set('This browser does not support voice search. Use Chrome or Edge.');
       return;
     }
 
@@ -299,7 +299,7 @@ export class Home implements OnInit {
       this.apply();
     };
     recognition.onerror = () => {
-      this.voiceError.set('Aawaz nahi suni gayi. Mic check karke dobara try karein.');
+      this.voiceError.set('Voice search did not hear anything. Check mic and try again.');
       this.listening.set(false);
     };
     recognition.onend = () => this.listening.set(false);
@@ -307,7 +307,7 @@ export class Home implements OnInit {
     try {
       recognition.start();
     } catch {
-      this.voiceError.set('Voice search start nahi hua. Dobara try karein.');
+      this.voiceError.set('Voice search did not start. Please try again.');
       this.listening.set(false);
     }
   }

@@ -2,13 +2,13 @@
   @if (!auth.isAdmin()) {
     <div class="panel gate">
       <h1>Admin access only</h1>
-      <p>Dealer approvals manage karne ke liye admin account se login karein.</p>
+      <p>Log in with an admin account to manage dealer approvals.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else {
     <div class="head">
       <h1>Dealer Approvals</h1>
-      <p>Self-registered dealers ko approve/reject karein before they can post properties.</p>
+      <p>Self-registered dealers must be approved or rejected before they can post properties.</p>
     </div>
 
     @if (error()) { <p class="error">{{ error() }}</p> }
@@ -36,7 +36,7 @@
           </div>
         </div>
       } @empty {
-        <p class="hint">Is status ke dealers nahi hain.</p>
+        <p class="hint">No dealers in this status.</p>
       }
     </section>
   }

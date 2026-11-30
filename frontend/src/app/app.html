@@ -73,7 +73,6 @@
       @if (installEvent()) {
         <button class="btn-outline install" (click)="install()">{{ t('pwa.install') }}</button>
       }
-      <button class="btn-ghost lang" (click)="i18n.toggle()" [attr.aria-label]="t('lang.switch')">{{ t('lang.switch') }}</button>
       @if (auth.isLoggedIn()) {
         <div class="notif-wrap">
           <button class="bell" (click)="toggleNotifications()" [attr.aria-label]="t('notif.title')">

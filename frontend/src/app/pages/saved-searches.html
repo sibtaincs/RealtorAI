@@ -2,14 +2,14 @@
   @if (!auth.isLoggedIn()) {
     <div class="panel gate">
       <h1>Login required</h1>
-      <p>Saved searches aur alerts dekhne ke liye login karein.</p>
+      <p>Log in to view saved searches and alerts.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else {
     <div class="head">
       <div>
         <h1>Saved Searches & Alerts</h1>
-        <p>Jaise hi nayi matching property aaye, aapko in-app notification milega.</p>
+        <p>You will get an in-app notification when a new matching property arrives.</p>
       </div>
       <a routerLink="/" class="btn-light">+ New search</a>
     </div>
@@ -21,7 +21,7 @@
       <section class="panel channels">
         <div>
           <h2>Alert channels</h2>
-          <p>Naye match kaise bhejein — yeh sabhi saved searches par lagoo hota hai.</p>
+          <p>How new matches are sent — this applies to all saved searches.</p>
         </div>
         <div class="channel-toggles">
           <label><input type="checkbox" [checked]="p.inAppEnabled" (change)="setChannel('inAppEnabled', $any($event.target).checked)" /> In-app</label>
@@ -35,8 +35,8 @@
       <div class="panel">Loading...</div>
     } @else if (items().length === 0) {
       <div class="panel empty">
-        <h3>Abhi koi saved search nahi</h3>
-        <p>Properties page par filters lagayein aur "Save search & get alerts" dabayein.</p>
+        <h3>No saved searches yet</h3>
+        <p>Set filters on the Properties page and tap "Save search & get alerts".</p>
         <a routerLink="/" class="btn-primary">Browse properties</a>
       </div>
     } @else {

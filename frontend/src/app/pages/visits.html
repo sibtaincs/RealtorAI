@@ -2,14 +2,14 @@
   @if (!auth.isLoggedIn()) {
     <div class="panel gate">
       <h1>Login required</h1>
-      <p>Site visits manage karein ke liye login karein.</p>
+      <p>Log in to manage site visits.</p>
       <a routerLink="/login" class="btn-primary">Go to Login</a>
     </div>
   } @else {
     <div class="head">
       <div>
         <h1>Site Visits</h1>
-        <p>Property visits schedule, complete aur cancel karein.</p>
+        <p>Property visits schedule, complete or cancel.</p>
       </div>
       <button class="btn-primary" type="button" (click)="toggleCreate()">{{ createOpen() ? 'Close' : '+ New visit' }}</button>
     </div>
@@ -40,8 +40,8 @@
       <div class="panel">Loading...</div>
     } @else if (items().length === 0) {
       <div class="panel empty">
-        <h3>Abhi koi visit nahi</h3>
-        <p>Lead ko property visit schedule karein.</p>
+        <h3>No visits yet</h3>
+        <p>Schedule a property visit for the lead.</p>
       </div>
     } @else {
       <div class="cards">

@@ -22,7 +22,7 @@
     <section class="listings">
       <h2>Listings by {{ agent.fullName }}</h2>
       @if (listings().length === 0) {
-        <div class="panel empty">Abhi koi listing nahi hai.</div>
+        <div class="panel empty">No listings yet.</div>
       } @else {
         <div class="grid">
           @for (item of listings(); track item.id) {

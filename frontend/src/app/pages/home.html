@@ -2,27 +2,27 @@
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <span class="eyebrow">🤖 AI-powered real estate agent · Pakistan</span>
-      <h1>Apne agle <em>ghar</em> ki talash<br />smart banayein.</h1>
+      <h1>Find your next <em>home</em><br />smartly.</h1>
       <p>
-        Find, compare and evaluate properties across Karachi, Lahore, Islamabad aur pooray Pakistan mein.
-        AI agent aapke sawaalon ka jawab deta hai — Roman Urdu mein bhi.
+        Find, compare and evaluate properties across Karachi, Lahore, Islamabad and across Pakistan.
+        AI agent answers your questions — in English too.
       </p>
 
       <div class="hero-search">
         <input
           type="text"
-          placeholder="Search locality, city ya property type..."
+          placeholder="Search locality, city or property type..."
           [(ngModel)]="search"
           (keydown.enter)="apply()"
         />
         <button type="button" class="mic-btn" (click)="startVoiceSearch()"
                 [class.listening]="listening()"
-                [title]="listening() ? 'Sun raha hoon...' : 'Aawaz se search karein'">
+                [title]="listening() ? 'Listening...' : 'Voice search'">
           {{ listening() ? '🔴' : '🎤' }}
         </button>
         <button class="btn-primary" (click)="apply()">Search Properties</button>
       </div>
-      @if (listening()) { <p class="voice-hint">🎙 Aawaz se search ho raha hai — locality ya city bolein...</p> }
+      @if (listening()) { <p class="voice-hint">🎙 Voice search running — say a locality or city...</p> }
       @if (voiceError()) { <p class="voice-error">{{ voiceError() }}</p> }
 
       <div class="stats">
@@ -34,7 +34,7 @@
 
     <div class="hero-card">
       <div class="hero-card-head">💡 AI Price Check</div>
-      <p class="hero-card-sub">Kisi bhi property ka andaza lagayein — free mein.</p>
+      <p class="hero-card-sub">Compare any property — free.</p>
 
       <div class="estimate-grid">
         <div class="field">
@@ -171,8 +171,8 @@
     </div>
   } @else if (result().items.length === 0) {
     <div class="empty panel">
-      <h3>Koi property nahi mili</h3>
-      <p>Filters badal kar dobara try karein, ya AI agent se poochhein.</p>
+      <h3>No properties found</h3>
+      <p>Change filters and try again, or ask the AI agent.</p>
     </div>
   } @else {
     <div class="grid">
@@ -215,7 +215,7 @@
       <div class="section-head">
         <div>
           <h2>📰 Daily Feed</h2>
-          <p>Aap ki recently dekhe gayi properties — daily picks.</p>
+          <p>Your recently viewed properties — daily picks.</p>
         </div>
       </div>
       <div class="grid">

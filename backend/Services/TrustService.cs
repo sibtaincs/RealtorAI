@@ -76,30 +76,30 @@ public class TrustService : ITrustService
             var ratio = draftPpm / Math.Max(1, medianPpm);
 
             if (ratio < 0.5m)
-                warnings.Add($"Price market se {Math.Round((1 - ratio) * 100)}% kam hai — buyer ko shak ho sakta hai.");
+                warnings.Add($"Price is {Math.Round((1 - ratio) * 100)}% below market — buyer may be skeptical.");
             else if (ratio > 2m)
-                warnings.Add($"Price market se {Math.Round((ratio - 1) * 100)}% zyada hai — listing slow chal sakti hai.");
+                warnings.Add($"Price is {Math.Round((ratio - 1) * 100)}% above market — listing may get fewer responses.");
         }
 
         if (input.ImageUrls is null || input.ImageUrls.Length == 0)
-            warnings.Add("Koi photo nahi — listings with photos zyada clicks leti hain.");
+            warnings.Add("No photo — listings with photos get more clicks.");
         if (string.IsNullOrWhiteSpace(input.Locality))
-            warnings.Add("Locality missing hai — buyers filter mein aapki property nahi dikhegi.");
+            warnings.Add("Locality missing — buyers will not see your property in filters.");
         if (draftTokens.Count < 2)
-            warnings.Add("Title bahut chota hai — kuch details add karein.");
+            warnings.Add("Title is too short — add some details.");
 
         var riskScore = Math.Min(100,
             (matches.Count > 0 ? matches.Max(m => m.Similarity) : 0) + warnings.Count * 15);
         var risk = matches.Any(m => m.Similarity >= 80) ||
-                   warnings.Any(w => w.Contains("kam hai"))
+                   warnings.Any(w => w.Contains("skeptical"))
             ? "High"
             : riskScore >= 45 || matches.Count > 0 ? "Medium" : "Low";
 
         var advice = risk switch
         {
-            "High" => "⚠ Ye listing existing listings se milti-julti hai ya price suspicious hai. Details check karke publish karein.",
-            "Medium" => "Kuch points improve kar sakte hain. Neeche diye gaye warnings dekh lein.",
-            _ => "✅ Koi duplicate ya price red flag nahi mila. Listing publish karne ke liye ready hai."
+            "High" => "⚠ This listing may be similar to existing listings or the price looks suspicious. Check details before publishing.",
+            "Medium" => "Some points can be improved. Check the warnings below.",
+            _ => "✅ No duplicate or price red flag found. Listing ready to publish."
         };
 
         return new DuplicateCheckResponseDto(risk, riskScore, matches, warnings, advice);
@@ -109,7 +109,7 @@ public class TrustService : ITrustService
     {
         var property = await _db.Properties.AsNoTracking().FirstOrDefaultAsync(p => p.Id == propertyId);
         if (property is null)
-            return new RiskReportDto(0, "Unknown", "-", new[] { "Property nahi mili." }, "Verification unavailable.");
+            return new RiskReportDto(0, "Unknown", "-", new[] { "Property not found." }, "Verification unavailable.");
 
         var city = property.City ?? string.Empty;
         var targetMarla = property.AreaMarla ?? 0;
@@ -129,15 +129,15 @@ public class TrustService : ITrustService
             var expected = medianPerMarla * property.AreaMarla.Value;
             var ratio = property.Price / expected;
             if (ratio < 0.7m)
-                flags.Add($"💰 Price similar listings se {Math.Round((1 - ratio) * 100)}% kam hai. Documents zaroor check karein.");
+                flags.Add($"💰 Price is {Math.Round((1 - ratio) * 100)}% below similar listings. Documents must be verified.");
             else if (ratio > 1.4m)
-                flags.Add($"💰 Price similar listings se {Math.Round((ratio - 1) * 100)}% zyada hai. Negotiation possible hai.");
+                flags.Add($"💰 Price is {Math.Round((ratio - 1) * 100)}% above similar listings. Negotiation is possible.");
             else
-                flags.Add("✅ Price area ke hisaab se reasonable hai.");
+                flags.Add("✅ Price is reasonable for the area.");
         }
 
         var imageCount = ParseImageCount(property.ImageUrlsJson);
-        if (imageCount == 0) flags.Add("📷 Is listing mein koi photo nahi hai.");
+        if (imageCount == 0) flags.Add("📷 No photo on this listing.");
 
         var verification = await _db.DocumentChecklist
             .AsNoTracking()
@@ -147,11 +147,11 @@ public class TrustService : ITrustService
             .FirstOrDefaultAsync();
 
         if (verification is null || verification.Verified == 0)
-            flags.Add("📄 Documents abhi verify nahi huye hain.");
+            flags.Add("📄 Documents are not verified yet.");
         else if (verification.Verified >= Math.Max(3, verification.Total * 0.6))
             flags.Add($"✅ {verification.Verified}/{verification.Total} documents verified — trusted listing.");
         else
-            flags.Add($"📄 {verification.Verified}/{verification.Total} documents verified — aur documents verify karein.");
+            flags.Add($"📄 {verification.Verified}/{verification.Total} documents verified — verify the remaining.");
 
         var penalties = flags.Count(f => f.StartsWith("💰") || f.StartsWith("📷") || f.StartsWith("📄")) * 20;
         var score = Math.Clamp(100 - penalties, 0, 100);

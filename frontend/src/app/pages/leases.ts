@@ -37,7 +37,7 @@ export class Leases implements OnInit {
     this.loading.set(true);
     this.leases.all().subscribe({
       next: items => { this.items.set(items); this.loading.set(false); },
-      error: () => { this.error.set('Leases load nahi hue.'); this.loading.set(false); }
+      error: () => this.error.set('Failed to load leases.')
     });
   }
 
@@ -48,7 +48,7 @@ export class Leases implements OnInit {
   }
 
   create(): void {
-    if (!this.propertyListingId || !this.tenantName.trim()) { this.error.set('Property aur tenant name required hai.'); return; }
+    if (!this.propertyListingId || !this.tenantName.trim()) { this.error.set('Property and tenant name are required.'); return; }
     const input = {
       propertyListingId: this.propertyListingId,
       tenantName: this.tenantName.trim(),
@@ -60,7 +60,7 @@ export class Leases implements OnInit {
     };
     this.leases.create(input).subscribe({
       next: res => {
-        this.notice.set('Lease create ho gaya.');
+        this.notice.set('Lease created.');
         this.createOpen.set(false);
         this.tenantName = '';
         this.tenantEmail = '';
@@ -70,19 +70,19 @@ export class Leases implements OnInit {
         this.notes = '';
         this.load();
       },
-      error: () => this.error.set('Lease create fail ho gaya.')
+      error: () => this.error.set('Lease creation failed.')
     });
   }
 
   terminate(item: Lease): void {
     this.leases.terminate(item.id).subscribe({
       next: updated => this.items.update(list => list.map(i => i.id === updated.id ? updated : i)),
-      error: () => this.error.set('Terminate fail ho gaya.')
+      error: () => this.error.set('Terminate failed.')
     });
   }
 
   remove(item: Lease): void {
-    if (!confirm('Is lease ko delete karein?')) return;
+    if (!confirm('Delete this lease?')) return;
     this.leases.remove(item.id).subscribe({
       next: () => this.items.update(list => list.filter(i => i.id !== item.id))
     });

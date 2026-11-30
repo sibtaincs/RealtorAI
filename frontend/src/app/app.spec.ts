@@ -14,22 +14,13 @@ describe('App shell', () => {
     });
   });
 
-  it('renders the navigation and switches the shared language', () => {
+  it('renders the navigation', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
 
     const root: HTMLElement = fixture.nativeElement;
     expect(root.textContent).toContain('Post Property');
-    expect(document.documentElement.lang).toBe('ur-Latn');
-
-    const langButton = root.querySelector<HTMLButtonElement>('.lang');
-    expect(langButton).not.toBeNull();
-    langButton?.click();
-    fixture.detectChanges();
-
     expect(document.documentElement.lang).toBe('en');
-    expect(root.querySelector('.site-footer p')?.textContent)
-      .toContain('Pakistani market');
 
     fixture.destroy();
   });

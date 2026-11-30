@@ -20,7 +20,7 @@
         </div>
       }
       @if (busy()) {
-        <div class="msg ai typing">Soch raha hoon...</div>
+        <div class="msg ai typing">Thinking...</div>
       }
     </div>
 
@@ -53,7 +53,7 @@
     <div class="input-row">
       <input
         type="text"
-        placeholder="Apna sawaal likhein..."
+        placeholder="Ask a question..."
         [(ngModel)]="inputText"
         (keydown.enter)="send()"
       />
