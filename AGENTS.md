@@ -15,13 +15,15 @@
 - Frontend: `cd frontend && npm ci && npm start` → `http://localhost:4200`. Production check: `npm run build` (**not** plain `ng build` — the script also regenerates `_redirects`).
 - Backend tests: `dotnet test tests/RealEstateAI.Api.Tests/RealEstateAI.Api.Tests.csproj` — boots the real API in-process and needs SQLEXPRESS running; tests are read-only. Frontend has **no** test suite (`npm test`/`tsconfig.spec.json` exist but `angular.json` has no `test` target and there are no specs) — verify with a build plus browser smoke test.
 - Demo admin: `admin@realestateai.pk` / `Admin@123`.
+- Ollama (local AI chat): `ollama list`; model `llama3.2` (pull: `ollama pull llama3.2`). Start server: `ollama serve` (restart with long/large timeout — background-shell timeout kills it, exit 143). Missing `llama-server` binary → serve fails → AI chat falls back local.
 
 ## Runtime quirks
 
 - Local DB is SQL Server Express at `localhost\SQLEXPRESS` (Windows auth), database `RealEstateAI`; SQLite is only a fallback connection-string option.
 - SQL Server uses `Database.MigrateAsync()` in `DbSeeder`; hosted PostgreSQL still uses `EnsureCreated` (fresh DB per deploy). Migrations are generated for SQL Server — do not apply them to Postgres.
 - `Program.cs` picks the provider by connection string: `Host=` → Npgsql, `Server=` → SQL Server, otherwise SQLite. It converts Render's `postgres://` URL and defaults the port to 5432 when absent — do not remove that fallback; it previously caused `Invalid port: -1` and a startup crash.
-- Blank `Ai:ApiKey` means a deterministic local agent with no external calls; a configured key falls back to local on failure. OCR uses `tesseract.js` in the browser, so keep it in `allowedCommonJsDependencies` in `angular.json`.
+- AI chat backend calls Ollama OpenAI-compatible endpoint: `Ai:ApiKey: "ollama"`, `Ai:Ollama:Endpoint` `http://localhost:11434/v1/chat/completions`, model `llama3.2`. Flow: frontend ChatWidget -> frontend AiService -> backend AiController -> backend AiService -> WebSearchService. Blank `Ai:ApiKey` means deterministic local agent, no external calls; configured key falls back to local on failure.
+- Local Ollama gotchas: `ollama serve` run via background shell gets killed by timeout (exit 143) — restart with long/large timeout. Missing `llama-server` binary causes Ollama error → API falls back to local deterministic agent. Restart backend after `appsettings.json` AI/Ollama change. OCR uses `tesseract.js` in browser, keep it in `allowedCommonJsDependencies` in `angular.json`.
 - `Cors:AllowedOrigins` is a comma-separated string in config/env (not an array), read from `Cors__AllowedOrigins` in the environment.
 - Uploads go to `backend/wwwroot/uploads` and are ephemeral on Render (no persistent disk).
 
