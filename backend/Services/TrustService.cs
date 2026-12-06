@@ -162,8 +162,8 @@ public class TrustService : ITrustService
             : "unavailable";
 
         var verdict = score >= 80
-            ? "Ye listing details aur price ke liye check pass karti hai."
-            : "In points ko buyer se pehle confirm karein.";
+            ? "This listing passed checks for details and price."
+            : "Confirm these points with the buyer first.";
 
         return new RiskReportDto(score, label, medianText, flags, verdict);
     }

@@ -28,7 +28,7 @@ public class ReviewsController : ControllerBase
     {
         if (input.Rating is < 1 or > 5 || string.IsNullOrWhiteSpace(input.Comment) ||
             input.Comment.Length > 2000)
-            return BadRequest("Rating 1 se 5 ke beech aur comment (max 2000 chars) zaroori hai.");
+            return BadRequest("Rating between 1 and 5 and comment (max 2000 chars) are required.");
 
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
                      ?? User.FindFirstValue(JwtRegisteredClaimNames.Sub)

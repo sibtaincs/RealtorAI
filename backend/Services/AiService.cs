@@ -205,19 +205,19 @@ public class AiService : IAiService
         {
             var images = await BuildImageDataUrlsAsync(input.ImageUrls);
             var prompt =
-                "Seller ne ye details di hain (Roman Urdu/English):\n" +
+                "Seller shared these details:\n" +
                 (string.IsNullOrWhiteSpace(notes) ? "(no written notes)" : notes) + "\n\n" +
                 $"Default city: {fallbackCity}. Default type: {fallbackType}. Default listing: {fallbackListing}.\n" +
-                (images.Count > 0 ? $"{images.Count} property photos bhi di gayi hain — unse signals lo.\n\n" : "\n") +
+                (images.Count > 0 ? $"{images.Count} property photos were also provided — use them as signals.\n\n" : "\n") +
                 "Return ONLY a JSON object with these exact keys: title, description, type, listingType, city, " +
                 "locality, bedrooms, bathrooms, areaMarla, price, highlights. " +
                 "type must be one of House, Plot, Apartment, Shop, Office, Villa, Farmhouse. " +
                 "listingType must be Sale or Rent. Numbers must be plain numbers (no commas, no units). " +
-                "Write title and description in friendly Roman Urdu. Do not invent a price if no clue exists — use 0.";
+                "Write title and description in friendly English. Do not invent a price if no clue exists — use 0.";
 
             var raw = await CallModelAsync(
                 "You are a Pakistani real estate listing assistant. You extract facts from seller notes/photos " +
-                "and write honest, attractive Roman Urdu listings. Never fabricate legal details.",
+                "and write honest, attractive English listings. Never fabricate legal details.",
                 prompt,
                 images);
 
@@ -309,7 +309,7 @@ public class AiService : IAiService
 
         checks.Add(Check("Description", 20,
             description.Length >= 120,
-            "Write at least 120 characters — nearby amenities, condition aur selling point batayein."));
+            "Write at least 120 characters — nearby amenities, condition, and selling points."));
 
         checks.Add(Check("Photos", 20,
             images >= 5,
@@ -329,20 +329,20 @@ public class AiService : IAiService
         var priceOk = input.Price > 0 && (estimate <= 0 || input.Price >= estimate * 0.7m && input.Price <= estimate * 1.3m);
         checks.Add(Check("Realistic price", 15, priceOk,
             estimate > 0
-                ? $"Similar listings ke hisaab se {FormatPkr(estimate)} ke aas-paas price rakhein."
-                : "Price add karein jo similar listings ke mutabik ho."));
+                ? $"Keep price around {FormatPkr(estimate)} based on similar listings."
+                : "Add a price that matches similar listings."));
 
         checks.Add(Check("Location details", 10,
             locality.Length > 0 && !string.IsNullOrWhiteSpace(input.Address),
-            "Locality aur full address dono bharain — buyers map par confidence ke saath dekhte hain."));
+            "Add locality and full address — buyers review on map with confidence."));
 
         checks.Add(Check("Key facts", 10,
             input.Bedrooms > 0 && input.Bathrooms > 0 && input.AreaMarla > 0,
-            "Bedrooms, bathrooms aur marla area fill karein."));
+            "Fill in bedrooms, bathrooms, and marla area."));
 
         checks.Add(Check("Verified documents", 10,
             input.VerifiedDocuments >= 3,
-            "Registry, Mutation aur NOC verify karke Verified badge paayein."));
+            "Verify registry, mutation, and NOC to earn the Verified badge."));
 
         var score = checks.Sum(c => c.Points);
         var label = score >= 85 ? "Excellent" : score >= 70 ? "Good" : score >= 50 ? "Needs work" : "Poor";
@@ -364,7 +364,7 @@ public class AiService : IAiService
             var reply = await CallModelAsync(
                 "You are the WhatsApp assistant for a Pakistani real estate agency. Reply in friendly English, " +
                 "max 80 words. Use ONLY the listings provided. Never invent facts. Ask one clear next step (site visit / budget / phone).",
-                $"Buyer ne WhatsApp par likha: \"{input.Message}\"\n\nAvailable listings:\n{context}");
+                $"Buyer sent via WhatsApp: \"{input.Message}\"\n\nAvailable listings:\n{context}");
 
             if (!string.IsNullOrWhiteSpace(reply))
                 return new WhatsAppReplyDto(reply.Trim(), ids.Take(3).ToArray());
@@ -581,8 +581,8 @@ public class AiService : IAiService
         var description =
             $"{title} — {parsedCity} mein ek achi {parsedType.ToLowerInvariant()} listing. " +
             (highlights.Count > 0 ? string.Join(", ", highlights) + ". " : string.Empty) +
-            "Approximate location, bright rooms aur comfortable living ke saath. " +
-            "Site visit ke liye message karein — similar options bhi bhej sakte hain.";
+            "Approximate location, bright rooms, and comfortable living. " +
+            "Send a site visit message — similar options can also be shared.";
 
         if (price <= 0)
         {

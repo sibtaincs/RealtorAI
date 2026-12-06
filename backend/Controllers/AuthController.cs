@@ -99,7 +99,7 @@ public class AuthController : ControllerBase
         if (!result.Succeeded)
             return BadRequest(new { errors = result.Errors.Select(e => e.Description).ToList() });
 
-        return Ok(new { message = "Password reset kar diya gaya. Naye password se login karein." });
+        return Ok(new { message = "Password reset successful. Please login with the new password." });
     }
 
     [Authorize]

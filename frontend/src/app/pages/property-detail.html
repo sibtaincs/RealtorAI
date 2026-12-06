@@ -173,7 +173,7 @@
               <h2>🛡️ AI Market Check</h2>
               <span class="risk-pill">{{ r.score }}/100 · {{ r.label }}</span>
             </div>
-            <p class="market-sub">Similar listings ke median price: <strong>{{ r.marketMedian }}</strong></p>
+            <p class="market-sub">Median price of similar listings: <strong>{{ r.marketMedian }}</strong></p>
             <ul>
               @for (flag of r.flags; track flag) { <li>{{ flag }}</li> }
             </ul>
