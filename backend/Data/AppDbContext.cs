@@ -190,7 +190,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
                   .WithMany()
                   .HasForeignKey(v => v.AgentId)
                   .OnDelete(DeleteBehavior.Restrict);
-            entity.Property(v => v.ScheduledAt).HasColumnType("datetime2");
+            entity.Property(v => v.ScheduledAt);
             entity.HasIndex(v => new { v.AgentId, v.PropertyListingId });
         });
     }
