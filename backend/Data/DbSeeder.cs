@@ -19,7 +19,18 @@ public static class DbSeeder
         if (db.Database.ProviderName?.Contains("SqlServer", StringComparison.OrdinalIgnoreCase) == true)
             await db.Database.MigrateAsync();
         else
+        {
             await db.Database.EnsureCreatedAsync();
+            // Older hosted databases predate custom user columns - add them when missing.
+            if (db.Database.ProviderName?.Contains("Npgsql", StringComparison.OrdinalIgnoreCase) == true)
+            {
+                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"FullName\" text NOT NULL DEFAULT '';");
+                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"AgencyName\" text;");
+                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"ApprovalStatus\" integer NOT NULL DEFAULT 0;");
+                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"IsKycVerified\" boolean NOT NULL DEFAULT false;");
+                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"CreatedAt\" timestamp without time zone NOT NULL DEFAULT now();");
+            }
+        }
 
         foreach (var roleName in new[] { "Admin", "Agent" })
         {
