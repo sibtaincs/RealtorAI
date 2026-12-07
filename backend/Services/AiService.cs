@@ -77,8 +77,7 @@ public class AiService : IAiService
             var reply = await CallModelAsync(system, message);
             if (!string.IsNullOrWhiteSpace(reply))
             {
-                var ids = FindMatchingIds(message, listings).Take(3).ToArray();
-                return new AiChatResponseDto(reply, "ai", ids, webResults);
+                return new AiChatResponseDto(reply, "ai", Array.Empty<int>(), webResults);
             }
         }
 
@@ -711,7 +710,7 @@ public class AiService : IAiService
                  "\n\nLet me know if you want details or to schedule a visit."
         };
 
-        return new AiChatResponseDto(description, "local", top.Select(p => p.Id).ToArray());
+        return new AiChatResponseDto(description, "local", Array.Empty<int>());
     }
 
     private int[] FindMatchingIds(string message, IReadOnlyList<PropertyDto> listings)
