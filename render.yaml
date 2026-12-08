@@ -26,7 +26,7 @@ services:
         generateValue: true
       # Comma-separated. Must include every deployed frontend origin.
       - key: Cors__AllowedOrigins
-        value: http://localhost:4200,https://realestateai.netlify.app,https://realtorai.netlify.app,https://polite-paletas-4014d8.netlify.app
+        value: http://localhost:4200,https://realestateai.netlify.app,https://realtorai.netlify.app,https://polite-paletas-4014d8.netlify.app,https://realtoraipk.netlify.app
       # Absolute link used in email/WhatsApp alert messages.
       - key: Alerts__FrontendUrl
         value: https://polite-paletas-4014d8.netlify.app
