@@ -286,7 +286,7 @@ export class Home implements OnInit {
     }
 
     const recognition = new Recognition();
-    recognition.lang = 'ur-PK';
+    recognition.lang = 'en-PK';
     recognition.interimResults = false;
     recognition.continuous = false;
     this.voiceError.set('');

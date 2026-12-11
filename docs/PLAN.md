@@ -105,7 +105,7 @@ Existing building blocks to reuse (verified in code):
 ### M5 — PWA + i18n + SEO (P2)
 
 - **PWA**: web manifest, service worker/offline shell, install prompt.
-- **i18n**: audit hard-coded strings, extract to translation files, keep Roman Urdu as the default voice established in Phase 1/2.
+- **i18n**: audit hard-coded strings, extract to translation files; English is the only supported language and the default voice for all copy.
 - **SEO**: prerender property-detail routes, canonical + Open Graph meta, `sitemap.xml`, `robots.txt`, listing JSON-LD.
 
 **Risks**: the live Netlify site is an agent-runner ZIP deployment that ignores `_redirects` (AGENTS.md). Prerender/SSR output and any new origin must be validated against that flow, and new frontend origins added to Render `Cors__AllowedOrigins`.

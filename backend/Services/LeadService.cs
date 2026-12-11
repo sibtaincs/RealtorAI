@@ -221,7 +221,7 @@ public class LeadService : ILeadService
             reasons.Add("Detailed message");
         }
 
-        var intentWords = new[] { "visit", "dekhna", "price", "rate", "book", "available", "interested", "call", "site" };
+        var intentWords = new[] { "visit", "viewing", "price", "rate", "book", "available", "interested", "call", "site" };
         if (intentWords.Any(w => message.Contains(w)))
         {
             score += 20;

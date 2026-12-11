@@ -23,7 +23,7 @@ public class ReportsController : ControllerBase
     public async Task<IActionResult> Create(CreateReportDto input)
     {
         if (string.IsNullOrWhiteSpace(input.Reason) || input.Reason.Length > 500)
-            return BadRequest("Reason zaroori hai (max 500 chars).");
+            return BadRequest("Reason is required (max 500 chars).");
 
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)
                      ?? User.FindFirstValue(JwtRegisteredClaimNames.Sub)

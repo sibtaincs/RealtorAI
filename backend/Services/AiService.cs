@@ -118,7 +118,7 @@ public class AiService : IAiService
             : "well-maintained, good location, close to amenities";
 
         var prompt =
-            $"Write a short, attractive property listing description in Roman Urdu + English for a " +
+            $"Write a short, attractive property listing description in English for a " +
             $"{input.AreaMarla?.ToString() ?? "?"} marla {input.Type.ToString().ToLowerInvariant()} " +
             $"in {input.Locality}, {input.City}. Bedrooms: {input.Bedrooms?.ToString() ?? "not specified"}, " +
             $"bathrooms: {input.Bathrooms?.ToString() ?? "not specified"}. Price: {FormatPkr(input.Price)}. " +
@@ -560,7 +560,7 @@ public class AiService : IAiService
 
         var parsedType = ParseType(text) ?? type;
         var parsedCity = KnownCities.FirstOrDefault(c => text.Contains(c.ToLowerInvariant())) ?? city;
-        var parsedListing = text.Contains("rent") || text.Contains("kiraya") || text.Contains("lease")
+        var parsedListing = text.Contains("rent") || text.Contains("lease")
             ? "Rent" : listingType;
 
         var localities = new[]
@@ -578,7 +578,7 @@ public class AiService : IAiService
         if (locality.Length > 0) highlights.Add($"Prime location in {locality}");
 
         var description =
-            $"{title} — {parsedCity} mein ek achi {parsedType.ToLowerInvariant()} listing. " +
+            $"{title} — a good {parsedType.ToLowerInvariant()} listing in {parsedCity}. " +
             (highlights.Count > 0 ? string.Join(", ", highlights) + ". " : string.Empty) +
             "Approximate location, bright rooms, and comfortable living. " +
             "Send a site visit message — similar options can also be shared.";
@@ -614,12 +614,12 @@ public class AiService : IAiService
     {
         var lower = text.ToLowerInvariant();
         if (lower.Contains("apartment") || lower.Contains("flat")) return "Apartment";
-        if (lower.Contains("plot") || lower.Contains("land") || lower.Contains("jaagir")) return "Plot";
-        if (lower.Contains("shop") || lower.Contains("store") || lower.Contains("dukaan")) return "Shop";
+        if (lower.Contains("plot") || lower.Contains("land")) return "Plot";
+        if (lower.Contains("shop") || lower.Contains("store")) return "Shop";
         if (lower.Contains("office")) return "Office";
         if (lower.Contains("villa")) return "Villa";
         if (lower.Contains("farm")) return "Farmhouse";
-        if (lower.Contains("house") || lower.Contains("home") || lower.Contains("ghar")) return "House";
+        if (lower.Contains("house") || lower.Contains("home")) return "House";
         return null;
     }
 
@@ -640,8 +640,8 @@ public class AiService : IAiService
 
         var marlaMatch = Regex.Match(text, @"(\d+)\s*marla");
         int? marla = marlaMatch.Success && int.TryParse(marlaMatch.Groups[1].Value, out var marlaValue) ? marlaValue : null;
-        var wantsRent = Regex.IsMatch(text, @"\b(rent|rental|rental|kiraya|lease)\b");
-        var wantsSale = Regex.IsMatch(text, @"\b(buy|purchase|sale|khareed|price|cost)\b");
+        var wantsRent = Regex.IsMatch(text, @"\b(rent|rental|lease)\b");
+        var wantsSale = Regex.IsMatch(text, @"\b(buy|purchase|sale|price|cost)\b");
         var bedMatch = Regex.Match(text, @"(\d+)\s*(?:bed|bedroom|br)\b");
         int? beds = bedMatch.Success && int.TryParse(bedMatch.Groups[1].Value, out var b) ? b : null;
 
@@ -731,7 +731,7 @@ public class AiService : IAiService
     {
         var parts = new List<string>
         {
-            $"{input.Title} — {input.Locality}, {input.City} mein ek {input.AreaMarla?.ToString() ?? " suitable"} marla {input.Type.ToLowerInvariant()}"
+            $"{input.Title} — a {input.AreaMarla?.ToString() ?? "suitable"} marla {input.Type.ToLowerInvariant()} in {input.Locality}, {input.City}"
         };
 
         if (input.Bedrooms.HasValue) parts.Add($"{input.Bedrooms} bedrooms");

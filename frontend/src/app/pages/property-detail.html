@@ -83,7 +83,7 @@
                 @if (p.isTrusted) { <span class="trust-badge">✅ Verified listing</span> }
               </h1>
               <p class="location">📍 {{ p.address }} · 📄 {{ p.verifiedDocuments }}/{{ p.totalDocuments }} documents verified · 📅 {{ addedLabel() }}</p>
-              @if (p.agentId) { <p class="agent-link"><a [routerLink]="['/agent', p.agentId]">👤 Agent profile dekhein</a></p> }
+              @if (p.agentId) { <p class="agent-link"><a [routerLink]="['/agent', p.agentId]">👤 View agent profile</a></p> }
             </div>
             <div class="price">{{ display.money(p.price, p.listingType) }}</div>
             @if (p.tier) { <div class="tier-badge">🏷️ {{ p.tier }} — {{ display.money(p.tierPrice ?? 0, p.listingType) }}</div> }
@@ -199,7 +199,7 @@
               @if (reviewDone()) {
                 <p class="success">Review submitted — will appear here after approval.</p>
               } @else {
-                <h3>Review likhein</h3>
+                <h3>Write a review</h3>
                 <div class="field">
                   <label>Rating</label>
                   <select [(ngModel)]="rating">

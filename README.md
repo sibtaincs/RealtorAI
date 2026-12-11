@@ -7,7 +7,7 @@ An AI-powered real estate agent platform for the Pakistani property market, buil
 ### Core MVP
 - **Property listings** — 14 seeded properties across Karachi, Lahore, Islamabad & Rawalpindi
 - **Search & filters** — city, type, sale/rent, bedrooms, text search, pagination
-- **AI agent chat** — answers in Roman Urdu/English, recommends matching listings
+- **AI agent chat** — answers in English, recommends matching listings
 - **AI price estimator** — compares similar listings to estimate fair value
 - **AI listing descriptions** — generate descriptions from property details
 - **Lead management** — public inquiry form + admin inbox with status updates
@@ -16,17 +16,17 @@ An AI-powered real estate agent platform for the Pakistani property market, buil
 
 ### Advanced features
 - **Photo uploads** — authenticated multi-image upload to `backend/wwwroot/uploads` (jpg/png/webp/gif, max 5 MB each), served at `/uploads/{fileName}`
-- **WhatsApp lead follow-ups** — one-tap `wa.me` deep links with pre-filled Roman Urdu messages, plus follow-up history. Optional Meta Cloud API sending when `WhatsApp:PhoneNumberId` and `WhatsApp:AccessToken` are configured.
+- **WhatsApp lead follow-ups** — one-tap `wa.me` deep links with pre-filled English messages, plus follow-up history. Optional Meta Cloud API sending when `WhatsApp:PhoneNumberId` and `WhatsApp:AccessToken` are configured.
 - **Document verification checklist** — Pakistan-specific items (Registry/Fard, Mutation, NOC, CNIC copies, agreement, allotment letter, etc.) auto-created for every property; agents can tick items and track progress.
 - **Saved searches & alerts** — save any filter combination, toggle alerts, run a check manually, and receive in-app notifications when new matching properties arrive. A background worker checks enabled alerts periodically.
 - **Notifications bell** — unread badge in the header; clicking an alert opens the saved search results with filters applied.
 
 ### Phase 1 — AI that does the work
-- **AI Listing Copilot** — on the Post Property page, type a few lines (e.g. "3 bed house, 5 marla, DHA Lahore, 2.2 crore") or upload photos first; AI fills the entire form: title, description, type, city, locality, bedrooms, bathrooms, area and price. Uses a vision-capable model when `Ai:ApiKey` is set, otherwise a built-in Roman Urdu extractor.
+- **AI Listing Copilot** — on the Post Property page, type a few lines (e.g. "3 bed house, 5 marla, DHA Lahore, 2.2 crore") or upload photos first; AI fills the entire form: title, description, type, city, locality, bedrooms, bathrooms, area and price. Uses a vision-capable model when `Ai:ApiKey` is set, otherwise a built-in rule-based extractor.
 - **Sell-in-X-days Price Advisor** — choose 15 / 30 / 60 days and get a recommended price, range, confidence level and the comparable listings it was based on. One click applies the price to the form.
 - **Listing Quality Score** — a 100-point checklist (title, description, photos, realistic price, location, key facts, verified documents) with per-item tips so sellers know exactly how to improve a listing.
 - **Lead scoring** — every inquiry gets a 0–100 score and a Hot / Warm / Cold label with reasons (valid phone, buying intent, property-specific, recency). The Leads inbox can sort by hot leads so agents call the best prospects first.
-- **AI WhatsApp replies** — the "🤖 AI Reply" button on a lead generates a Roman Urdu reply using the available listings, then saves it to the follow-up history with a ready `wa.me` link (or sends directly via Meta Cloud API when configured).
+- **AI WhatsApp replies** — the "🤖 AI Reply" button on a lead generates an English reply using the available listings, then saves it to the follow-up history with a ready `wa.me` link (or sends directly via Meta Cloud API when configured).
 
 > When `Ai:ApiKey` is configured with a vision model (e.g. `gpt-4o-mini`), the Listing Copilot reads uploaded photos for extra signals. Without a key everything runs locally with the rule-based agent — no external calls.
 
@@ -34,8 +34,8 @@ An AI-powered real estate agent platform for the Pakistani property market, buil
 - **AI document scan (OCR)** — on the property detail page, agents upload a photo of a Registry deed, CNIC, NOC, agreement, etc. Tesseract.js reads the text **in the browser** (no server/API key needed) and the backend auto-verifies every matching checklist item. A manual "paste document text" fallback is available when OCR cannot load.
 - **Verified listing badges** — every property API response now includes `verifiedDocuments`, `totalDocuments` and `isTrusted` (≥60% of documents verified, minimum 3). Property cards show `✅ Verified` or `📄 x/y`; detail pages show a badge plus document count.
 - **Duplicate & fraud check** — the Post Property page compares a draft listing against live listings by title, locality, type and area, flags suspicious prices against comparable per-marla medians, and returns a Low / Medium / High risk score with reasons. No AI key required.
-- **AI Market Check (buyer-side)** — property detail pages show a 0–100 risk report with comparable median price, document-verification status, price flags and a plain-Roman-Urdu verdict.
-- **Voice search** — a 🎤 button in the hero uses the browser's Web Speech API (`ur-PK`) to turn speech into a property search. Works in Chrome/Edge; other browsers show a friendly hint.
+- **AI Market Check (buyer-side)** — property detail pages show a 0–100 risk report with comparable median price, document-verification status, price flags and a plain-English verdict.
+- **Voice search** — a 🎤 button in the hero uses the browser's Web Speech API (`en-PK`) to turn speech into a property search. Works in Chrome/Edge; other browsers show a friendly hint.
 
 ### Phase 3 — Roadmap
 
@@ -61,11 +61,13 @@ npm start
 
 Open **http://localhost:4200**. The Angular app detects localhost and talks to `http://localhost:5000/api`.
 
-### Demo admin login
+### Demo logins
+
+Both accounts are seeded on every startup.
 
 ```
-Email:    admin@realestateai.pk
-Password: Admin@123
+Admin:  admin@realestateai.pk / Admin@123
+Agent:  agent@realestateai.pk / Agent@123
 ```
 
 ### Integration tests
@@ -76,13 +78,23 @@ Requires SQL Server Express to be running (the same `RealEstateAI` database). Te
 dotnet test tests/RealEstateAI.Api.Tests/RealEstateAI.Api.Tests.csproj
 ```
 
+### Frontend unit tests
+
+Vitest through the Angular `unit-test` builder (`tsconfig.spec.json`, providers in `src/test-providers.ts`). Specs sit next to their subjects as `*.spec.ts`.
+
+```bash
+cd frontend
+npm test
+npx ng test --include src/app/core/api.spec.ts --watch=false   # a single spec file
+```
+
 ## Configuration
 
 All settings live in `backend/appsettings.json` and can be overridden with environment variables.
 
 ### Real AI (optional)
 
-The AI features work out of the box with a built-in rule-based Roman Urdu agent. To use a real LLM:
+The AI features work out of the box with a built-in rule-based English agent. To use a real LLM:
 
 ```json
 "Ai": {
@@ -115,8 +127,8 @@ Without these, follow-ups open a `wa.me` link with a pre-filled message. To send
 
 `.github/workflows/ci.yml` runs on every push and pull request to `main`:
 
-- **Backend** — builds the API and runs the 10 integration tests against a SQL Server 2022 container in the runner.
-- **Frontend** — `npm ci` + `npm run build`, then uploads `dist/real-estate-ai/browser` as the `frontend-site` artifact.
+- **Backend** — builds the API and runs the xUnit integration tests against a SQL Server 2022 container in the runner.
+- **Frontend** — `npm ci` + `npm run build` + `npm test`, then uploads `dist/real-estate-ai/browser` as the `frontend-site` artifact.
 - **Deploys** — only on pushes to `main`, after the corresponding build passes.
 
 Add these repository secrets to enable automatic deploys (without them CI still passes and deploy steps are skipped with a warning):

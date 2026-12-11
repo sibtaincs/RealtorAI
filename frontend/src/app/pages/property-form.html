@@ -111,7 +111,7 @@
           <label>
             Description
             <button type="button" class="ai-btn" (click)="generateDescription()" [disabled]="describing()">
-              {{ describing() ? 'Writing...' : '✨ AI se likhein' }}
+              {{ describing() ? 'Writing...' : '✨ Write with AI' }}
             </button>
           </label>
           <textarea [(ngModel)]="input.description" placeholder="Describe the property or let AI write it..."></textarea>
