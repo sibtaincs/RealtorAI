@@ -30,3 +30,17 @@ services:
       # Absolute link used in email/WhatsApp alert messages.
       - key: Alerts__FrontendUrl
         value: https://polite-paletas-4014d8.netlify.app
+      # Cloudflare R2 for uploads (M1.2). Render has no persistent disk, so without
+      # these every uploaded photo is lost on redeploy. Set the four secrets in the
+      # Render dashboard; sync:false keeps them out of this file.
+      - key: Storage__Endpoint
+        sync: false
+      - key: Storage__Bucket
+        sync: false
+      - key: Storage__AccessKey
+        sync: false
+      - key: Storage__SecretKey
+        sync: false
+      # Public read origin for the bucket (r2.dev subdomain or custom domain).
+      - key: Storage__PublicBaseUrl
+        sync: false

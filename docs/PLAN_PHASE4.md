@@ -27,16 +27,28 @@ Three constraints that shape the whole phase:
 
 Nothing in M2 onward matters until these land. These are defects, not features.
 
-### M1.1 Postgres migration path
+### M1.1 Postgres migration path — DONE (2026-12-12)
+Shipped in `188adf2`: Postgres is the only provider locally, in CI and on Render; the 17 SQL Server migrations are squashed into one `InitialCreate`; `DbSeeder` baselines a pre-migration database then calls `MigrateAsync()`. Verified against the live Render database on deploy.
+
+<details><summary>Original item</summary>
+
 Hosted Postgres currently runs `EnsureCreatedAsync()` in `backend/Data/DbSeeder.cs`, so every schema change on live means dropping the database. Local SQL Server migrations in `backend/Data/Migrations` cannot be applied to Postgres.
 - Decide the provider story: either a second migrations assembly per provider, or standardise on Postgres for local development too (preferred — it removes a whole class of divergence).
 - Replace `EnsureCreated` with `MigrateAsync()` on both providers.
 - Verify: migrate a seeded database forward and back, confirm `DbSeeder` still seeds, confirm no data loss.
 
-### M1.2 Off-disk image storage
+</details>
+
+### M1.2 Off-disk image storage — IN PROGRESS (2026-12-12)
+Code landed: `ObjectStorageImageService` (AWSSDK.S3 against Cloudflare R2), `UploadRules` shared validation, `UploadUrlBackfill` for legacy `/uploads/` values, `Storage` config section, `render.yaml` env vars. **Not yet live** — the R2 bucket, API token and the five `Storage__*` values on Render are still outstanding, and until they are set production keeps using ephemeral local disk. A CDN/custom domain and image resizing are not done.
+
+<details><summary>Original item</summary>
+
 `backend/wwwroot/uploads` has no persistent disk on Render; photos vanish on redeploy.
 - New `IImageService` implementation against S3, Cloudflare R2 or Cloudinary. Keep the interface so controllers and `UploadsController` do not change.
 - Serve through a CDN URL; store the key, not a local path. Add a one-off migration for existing `imageUrls` values.
+
+</details>
 
 ### M1.3 Server-side rendering and real sitemaps
 The app is client-rendered, so a crawler sees an empty shell. This is the main reason a new portal stays invisible.

@@ -57,7 +57,7 @@ Verification order for a change: backend build → backend tests → `npm run bu
 - **Editorial content is polymorphic by design.** `ContentItem` stores `Kind` + `PayloadJson`; `ContentPayloadValidator` maps each kind string (`project`, `agency`, `society`, `land-record`, `article`, `area-guide`, `area-trend`, `price-index`) to a DTO type and validates the JSON against it. Adding a content kind means adding the DTO, the switch entry, and the typed projection — not a new controller.
 - **Trust/verification is derived, not stored as a flag.** `TrustService` and `DocumentService` compute `verifiedDocuments` / `totalDocuments` / `isTrusted` (≥60% verified, minimum 3) onto property responses; document OCR happens in the browser with `tesseract.js` and the backend only verifies matching checklist items.
 - `backend/Middleware/RequestObservability.cs` adds correlation IDs and feeds the metrics snapshot returned by `/api/health`.
-- Uploads go to `backend/wwwroot/uploads` and are ephemeral on Render (no persistent disk).
+- **Uploads go to object storage when configured.** `Program.cs` binds the `Storage` section to `StorageOptions` and registers `ObjectStorageImageService` (S3-compatible, Cloudflare R2 on Render) only when endpoint, bucket, both keys and `PublicBaseUrl` are all set; otherwise it falls back to the local-disk `ImageService`, whose `backend/wwwroot/uploads` files do not survive a Render deploy. Validation is shared via `UploadRules`, and `UploadUrlBackfill` rewrites legacy `/uploads/...` values to absolute bucket URLs on startup. Stored URLs are absolute, which `assetUrl()` and `AiService` already pass through.
 
 ## Frontend architecture
 

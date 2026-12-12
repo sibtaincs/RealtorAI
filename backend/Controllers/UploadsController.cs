@@ -27,6 +27,11 @@ public class UploadsController : ControllerBase
         {
             return BadRequest(new { message = ex.Message });
         }
+        catch (InvalidOperationException ex)
+        {
+            // Object storage is configured but unreachable; the client can retry.
+            return StatusCode(StatusCodes.Status503ServiceUnavailable, new { message = ex.Message });
+        }
     }
 
     [Authorize]
@@ -43,6 +48,11 @@ public class UploadsController : ControllerBase
             catch (ArgumentException ex)
             {
                 results.Add(new { error = ex.Message, file = file.FileName });
+            }
+            catch (InvalidOperationException ex)
+            {
+                // Storage is down, so every remaining file would fail the same way.
+                return StatusCode(StatusCodes.Status503ServiceUnavailable, new { message = ex.Message });
             }
         }
         return Ok(results);

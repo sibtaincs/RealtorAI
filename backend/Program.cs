@@ -1,3 +1,5 @@
+using Amazon.Runtime;
+using Amazon.S3;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
@@ -83,7 +85,29 @@ builder.Services.AddScoped<IPropertyService, PropertyService>();
 builder.Services.AddScoped<NearbyService>();
 builder.Services.AddScoped<ILeadService, LeadService>();
 builder.Services.AddScoped<IAiService, AiService>();
-builder.Services.AddScoped<IImageService, ImageService>();
+// Uploads: S3-compatible object storage (Cloudflare R2) when configured, local disk
+// otherwise. Render has no persistent disk, so the local path loses every file on
+// redeploy — production must have the Storage section set.
+var storageOptions = builder.Configuration.GetSection("Storage").Get<StorageOptions>() ?? new StorageOptions();
+builder.Services.AddSingleton(storageOptions);
+if (storageOptions.IsConfigured)
+{
+    builder.Services.AddSingleton<IAmazonS3>(_ => new AmazonS3Client(
+        new BasicAWSCredentials(storageOptions.AccessKey, storageOptions.SecretKey),
+        new AmazonS3Config
+        {
+            ServiceURL = storageOptions.Endpoint,
+            ForcePathStyle = true,          // R2 does not support virtual-host style buckets.
+            RequestChecksumCalculation = RequestChecksumCalculation.WHEN_REQUIRED,
+            ResponseChecksumValidation = ResponseChecksumValidation.WHEN_REQUIRED
+        }));
+    builder.Services.AddScoped<IImageService, ObjectStorageImageService>();
+}
+else
+{
+    builder.Services.AddScoped<IImageService, ImageService>();
+}
+
 builder.Services.AddScoped<IDocumentService, DocumentService>();
 builder.Services.AddScoped<ISavedSearchService, SavedSearchService>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
@@ -141,6 +165,11 @@ using (var scope = app.Services.CreateScope())
         services.GetRequiredService<AppDbContext>(),
         services.GetRequiredService<UserManager<ApplicationUser>>(),
         services.GetRequiredService<RoleManager<IdentityRole>>());
+
+    await UploadUrlBackfill.RunAsync(
+        services.GetRequiredService<AppDbContext>(),
+        services.GetRequiredService<StorageOptions>(),
+        services.GetRequiredService<ILoggerFactory>().CreateLogger("UploadUrlBackfill"));
 }
 
 if (app.Environment.IsDevelopment())
