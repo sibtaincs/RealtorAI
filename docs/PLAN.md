@@ -1,6 +1,7 @@
 # Phase 3 Roadmap — Growth & Operations
 
-Status: Draft — recommended defaults. Priorities were not explicitly selected; adjust scope before execution.
+Status: Shipped. Kept as the record of how M1–M6 were scoped.
+Next phase: `docs/PLAN_PHASE4.md` (trust engine, production hardening, AI roadmap).
 Last updated: 2026-11-21
 
 ## 1. Context

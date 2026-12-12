@@ -12,9 +12,7 @@
 
 .listing-wrap { display: flex; flex-direction: column; gap: 8px; }
 .listing-actions { display: flex; gap: 8px; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 600px) { grid-template-columns: 1fr; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr)); gap: 18px;
 }
 
 .card { display: flex; flex-direction: column; gap: 8px;
@@ -24,7 +22,7 @@
   .meta { color: #94a3b8; font-size: .78rem; margin: 0; }
   .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
   .tag { padding: 3px 9px; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: .72rem; font-weight: 700; }
-  .tag.verified { background: #ecfdf5; color: #065f46; }
+  .tag.verified { background: var(--primary-soft); color: var(--primary-dark); }
 }
 
 .empty { color: #64748b; }
@@ -36,11 +34,11 @@ h2[id], .tag.link[id] { scroll-margin-top: 84px; }
   table { width: 100%; border-collapse: collapse; font-size: .85rem; }
   th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
   th { color: #64748b; font-size: .75rem; text-transform: uppercase; }
-  .up { color: #059669; font-weight: 700; }
+  .up { color: var(--success); font-weight: 700; }
   .down { color: #dc2626; font-weight: 700; }
 }
 
-.tag.link { text-decoration: none; color: var(--primary); background: #ecfdf5; &:hover { text-decoration: underline; } }
+.tag.link { text-decoration: none; color: var(--primary); background: var(--primary-soft); &:hover { text-decoration: underline; } }
 .lookup { display: flex; flex-direction: column; gap: 14px; }
 .filters.inline { margin-bottom: 0; }
-.record { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: #ecfdf5; color: #065f46; font-size: .85rem; }
+.record { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px; background: var(--primary-soft); color: var(--primary-dark); font-size: .85rem; }

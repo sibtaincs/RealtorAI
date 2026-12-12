@@ -9,12 +9,12 @@ namespace RealEstateAI.Api.Tests;
 public sealed class DatabaseTests(ApiFixture fixture)
 {
     [Fact]
-    public async Task Local_database_uses_sql_server_with_migrations_and_seed_data()
+    public async Task Local_database_uses_postgres_with_migrations_and_seed_data()
     {
         using var scope = fixture.Factory.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-        Assert.Contains("SqlServer", db.Database.ProviderName);
+        Assert.Contains("Npgsql", db.Database.ProviderName);
         Assert.Contains(db.Database.GetAppliedMigrations(), m => m.Contains("InitialCreate"));
         Assert.True(await db.Properties.AnyAsync());
         Assert.True(await db.DocumentChecklist.AnyAsync());

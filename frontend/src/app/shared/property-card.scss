@@ -1,15 +1,21 @@
+/* Listing card. Price is the loudest element; trust and feature badges use
+   gold so a badge on a card always means "someone checked this". */
+
 .card {
   position: relative;
-  border-radius: 16px;
+  border-radius: var(--r-card);
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #e6e9ef;
-  transition: transform .18s ease, box-shadow .18s ease;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
   height: 100%;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 14px 32px rgba(15, 23, 42, .12);
+  &:hover,
+  &:focus-within {
+    border-color: var(--primary-ring);
+    box-shadow: var(--shadow-2);
+    transform: translateY(-2px);
   }
 }
 
@@ -20,91 +26,148 @@
   text-decoration: none;
 }
 
-.fav {
-  position: absolute;
-  bottom: 10px;
-  right: 12px;
-  z-index: 2;
-  border: 0;
-  border-radius: 999px;
-  width: 34px;
-  height: 34px;
-  background: #fff;
-  color: #0f766e;
-  font-size: 1.15rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, .18);
-
-  &.active { background: #0f766e; color: #fff; }
-}
-
 .thumb {
   position: relative;
-  height: 190px;
-  background: #eef2f7;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-2);
 
   img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .no-image {
-    display: grid; place-items: center; height: 100%;
-    color: #94a3b8; font-size: .85rem;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--faint);
+    font-size: .88rem;
   }
 
   .badge {
-    position: absolute; top: 12px; left: 12px;
-    background: #0f766e; color: #fff;
-    font-size: .72rem; font-weight: 700;
-    padding: 5px 10px; border-radius: 999px;
-    letter-spacing: .03em;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(11, 18, 34, .78);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: var(--r-chip);
+    backdrop-filter: blur(4px);
 
-    &.rent { background: #7c3aed; }
+    &.rent { background: rgba(14, 158, 149, .92); }
   }
 
   .photo-count {
-    position: absolute; bottom: 10px; right: 12px;
-    background: rgba(0,0,0,.55); color: #fff;
-    font-size: .68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(11, 18, 34, .6);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--r-chip);
     backdrop-filter: blur(4px);
   }
 
   .featured {
-    position: absolute; top: 12px; right: 12px;
-    background: #f59e0b; color: #fff;
-    font-size: .7rem; font-weight: 700;
-    padding: 5px 10px; border-radius: 999px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--gold);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: var(--r-chip);
   }
 
-  .trusted, .partial-verify {
-    position: absolute; bottom: 10px; left: 12px;
-    font-size: .69rem; font-weight: 800; padding: 4px 9px; border-radius: 999px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, .15);
+  .trusted,
+  .partial-verify {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: .71rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--r-chip);
+    box-shadow: var(--shadow-1);
   }
-  .trusted { background: #16a34a; color: #fff; }
-  .partial-verify { background: #fff; color: #0f766e; }
+
+  .trusted { background: var(--success); color: #fff; }
+  .partial-verify { background: var(--surface); color: var(--ink-2); }
 }
 
-.body { padding: 16px 18px 20px; }
+.body { padding: 14px 16px 18px; }
 
 h3 {
-  margin: 0 0 6px;
-  font-size: 1.05rem;
-  line-height: 1.35;
-  color: #0f172a;
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  line-height: 1.32;
+  color: var(--ink);
+  /* Keep cards in a row the same height regardless of title length */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.location { margin: 0 0 10px; color: #64748b; font-size: .85rem; }
+.location {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: .85rem;
+}
 
 .price {
-  color: #0f766e; font-weight: 800; font-size: 1.15rem; margin-bottom: 12px;
+  font-family: var(--font-head);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 1.24rem;
+  letter-spacing: -.01em;
+  margin-bottom: 12px;
 }
 
 .meta {
-  display: flex; flex-wrap: wrap; gap: 8px 14px;
-  color: #475569; font-size: .8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--ink-2);
+  font-size: .82rem;
 
   .type {
-    margin-left: auto; background: #f1f5f9; border-radius: 6px;
-    padding: 2px 8px; color: #334155; font-weight: 600;
+    margin-left: auto;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 2px 8px;
+    color: var(--ink-2);
+    font-weight: 600;
   }
 }
+
+/* Shortlist and compare sit over the image, thumb-reachable on phones */
+.fav,
+.compare {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+
+  &:hover { border-color: var(--primary); }
+  &.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+}
+
+.fav { top: 10px; right: 56px; }
+.compare { top: 10px; right: 10px; font-size: .95rem; }
+
+/* Image badges and the action buttons would collide in the top-right corner */
+.thumb .featured { top: 56px; right: 10px; }

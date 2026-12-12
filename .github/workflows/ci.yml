@@ -19,17 +19,22 @@ jobs:
     name: Backend build + integration tests
     runs-on: ubuntu-latest
     env:
-      # Ephemeral CI database only; override with the CI_SA_PASSWORD secret if desired.
-      SA_PASSWORD: ${{ secrets.CI_SA_PASSWORD || 'RealEstateAi!Ci2026' }}
+      # Ephemeral CI database only, thrown away with the runner.
+      PGPASSWORD: ci-postgres
     services:
-      sqlserver:
-        image: mcr.microsoft.com/mssql/server:2022-latest
+      postgres:
+        image: postgres:16-alpine
         env:
-          ACCEPT_EULA: "Y"
-          MSSQL_SA_PASSWORD: ${{ secrets.CI_SA_PASSWORD || 'RealEstateAi!Ci2026' }}
-          MSSQL_PID: Express
+          POSTGRES_DB: RealEstateAI
+          POSTGRES_USER: realestateai
+          POSTGRES_PASSWORD: ci-postgres
         ports:
-          - 1433:1433
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U realestateai -d RealEstateAI"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - uses: actions/checkout@v4
 
@@ -47,22 +52,9 @@ jobs:
           dotnet build backend/RealEstateAI.Api.csproj --no-restore
           dotnet build tests/RealEstateAI.Api.Tests/RealEstateAI.Api.Tests.csproj --no-restore
 
-      - name: Wait for SQL Server
-        run: |
-          for i in $(seq 1 60); do
-            if docker exec ${{ job.services.sqlserver.id }} /opt/mssql-tools18/bin/sqlcmd \
-                -S localhost -U sa -P "$SA_PASSWORD" -C -Q 'SELECT 1' >/dev/null 2>&1; then
-              echo "SQL Server is ready"
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "SQL Server did not become ready"
-          exit 1
-
       - name: Test
         env:
-          ConnectionStrings__DefaultConnection: "Server=127.0.0.1,1433;Database=RealEstateAI;User Id=sa;Password=${{ env.SA_PASSWORD }};TrustServerCertificate=True;Encrypt=False;"
+          ConnectionStrings__DefaultConnection: "Host=127.0.0.1;Port=5432;Database=RealEstateAI;Username=realestateai;Password=ci-postgres"
         run: >-
           dotnet test tests/RealEstateAI.Api.Tests/RealEstateAI.Api.Tests.csproj
           --no-build --verbosity minimal

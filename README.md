@@ -50,7 +50,13 @@ cd backend
 dotnet run
 ```
 
-The local database is SQL Server Express (`localhost\SQLEXPRESS`, database `RealEstateAI`) using Windows authentication. EF Core migrations in `backend/Data/Migrations` are applied and seed data is loaded automatically on first run. For a schema change, add a migration with `dotnet ef migrations add <Name> --project backend --startup-project backend --context AppDbContext --output-dir Data/Migrations`, then rebuild before running the app.
+The database is PostgreSQL, local and hosted. Start the local one first:
+
+```bash
+docker compose up -d db
+```
+
+That runs `postgres:16-alpine` on port 5432 (database `RealEstateAI`, user `realestateai`, password `localdev`) with a named volume, matching the connection string in `backend/appsettings.json`. EF Core migrations in `backend/Data/Migrations` are applied and seed data is loaded automatically on startup. For a schema change, add a migration with `dotnet ef migrations add <Name> --project backend --startup-project backend --context AppDbContext --output-dir Data/Migrations`, then rebuild before running the app.
 
 ### 2. Frontend (Angular) — port 4200
 
@@ -72,7 +78,7 @@ Agent:  agent@realestateai.pk / Agent@123
 
 ### Integration tests
 
-Requires SQL Server Express to be running (the same `RealEstateAI` database). Tests boot the API in-process with `WebApplicationFactory` and are read-only.
+Requires the local Postgres container to be running (`docker compose up -d db`, the same `RealEstateAI` database). Tests boot the API in-process with `WebApplicationFactory` and are read-only.
 
 ```bash
 dotnet test tests/RealEstateAI.Api.Tests/RealEstateAI.Api.Tests.csproj
@@ -119,7 +125,7 @@ Without these, follow-ups open a `wa.me` link with a pre-filled message. To send
 
 ### Database & CORS
 
-- Local: SQL Server Express (`localhost\SQLEXPRESS`), database `RealEstateAI`, Windows auth; schema managed by EF Core migrations.
+- Local: PostgreSQL 16 from `docker-compose.yml`, database `RealEstateAI`; schema managed by EF Core migrations.
 - Hosted: set `ConnectionStrings__DefaultConnection` to a PostgreSQL connection string; the app switches to Npgsql automatically.
 - `Cors__AllowedOrigins` should contain your frontend origin(s), comma-separated.
 
@@ -127,7 +133,7 @@ Without these, follow-ups open a `wa.me` link with a pre-filled message. To send
 
 `.github/workflows/ci.yml` runs on every push and pull request to `main`:
 
-- **Backend** — builds the API and runs the xUnit integration tests against a SQL Server 2022 container in the runner.
+- **Backend** — builds the API and runs the xUnit integration tests against a PostgreSQL 16 container in the runner.
 - **Frontend** — `npm ci` + `npm run build` + `npm test`, then uploads `dist/real-estate-ai/browser` as the `frontend-site` artifact.
 - **Deploys** — only on pushes to `main`, after the corresponding build passes.
 
@@ -138,7 +144,6 @@ Add these repository secrets to enable automatic deploys (without them CI still 
 | `RENDER_DEPLOY_HOOK` | Render dashboard → `realestateai-api` → Settings → Deploy Hooks → Create Deploy Hook |
 | `NETLIFY_AUTH_TOKEN` | Netlify → User settings → Applications → Personal access tokens |
 | `NETLIFY_SITE_ID` | Netlify site → Site configuration → Site details → Site ID |
-| `CI_SA_PASSWORD` | Optional; overrides the throwaway password used by the CI SQL Server container |
 
 The Netlify site is an agent-runner project. If `netlify-cli` cannot deploy to it, download the `frontend-site` artifact from the workflow run and upload it as a new Netlify version.
 

@@ -14,23 +14,7 @@ public static class DbSeeder
         UserManager<ApplicationUser> users,
         RoleManager<IdentityRole> roles)
     {
-        // Local SQL Server uses EF migrations so schema changes are versioned.
-        // Hosted PostgreSQL keeps EnsureCreated (its database is created fresh on deploy).
-        if (db.Database.ProviderName?.Contains("SqlServer", StringComparison.OrdinalIgnoreCase) == true)
-            await db.Database.MigrateAsync();
-        else
-        {
-            await db.Database.EnsureCreatedAsync();
-            // Older hosted databases predate custom user columns - add them when missing.
-            if (db.Database.ProviderName?.Contains("Npgsql", StringComparison.OrdinalIgnoreCase) == true)
-            {
-                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"FullName\" text NOT NULL DEFAULT '';");
-                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"AgencyName\" text;");
-                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"ApprovalStatus\" integer NOT NULL DEFAULT 0;");
-                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"IsKycVerified\" boolean NOT NULL DEFAULT false;");
-                await db.Database.ExecuteSqlRawAsync("ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"CreatedAt\" timestamp without time zone NOT NULL DEFAULT now();");
-            }
-        }
+        await MigrateAsync(db);
 
         foreach (var roleName in new[] { "Admin", "Agent" })
         {
@@ -516,5 +500,93 @@ public static class DbSeeder
                 }
             }
         }
+    }
+    /// <summary>
+    /// Brings the database schema up to date. PostgreSQL is the only provider, so
+    /// migrations run everywhere — including the hosted database, which used to be
+    /// created with EnsureCreated and therefore has no migration history. Such a
+    /// database is baselined (every known migration recorded as applied) so that
+    /// MigrateAsync treats the existing schema as the starting point instead of
+    /// trying to create tables that are already there.
+    /// </summary>
+    private static async Task MigrateAsync(AppDbContext db)
+    {
+        var migrations = db.Database.GetMigrations().ToArray();
+        if (migrations.Length == 0)
+        {
+            // No migrations compiled in (should not happen outside a broken build).
+            await db.Database.EnsureCreatedAsync();
+            return;
+        }
+
+        var hasSchema = await RelationExistsAsync(db, "public.\"Properties\"");
+        var hasHistory = await RelationExistsAsync(db, "public.\"__EFMigrationsHistory\"");
+
+        if (hasSchema && !hasHistory)
+        {
+            await BaselineAsync(db, migrations);
+            // Legacy hosted databases were patched by hand before this change;
+            // these statements are idempotent and close any remaining gap.
+            await PatchLegacyUserColumnsAsync(db);
+        }
+
+        await db.Database.MigrateAsync();
+    }
+
+    private static async Task BaselineAsync(AppDbContext db, IReadOnlyCollection<string> migrations)
+    {
+        await db.Database.ExecuteSqlRawAsync(
+            """
+            CREATE TABLE IF NOT EXISTS "__EFMigrationsHistory" (
+                "MigrationId" character varying(150) NOT NULL,
+                "ProductVersion" character varying(32) NOT NULL,
+                CONSTRAINT "PK___EFMigrationsHistory" PRIMARY KEY ("MigrationId")
+            );
+            """);
+
+        var productVersion = typeof(DbContext).Assembly.GetName().Version?.ToString() ?? "9.0.0";
+
+        foreach (var migration in migrations)
+        {
+            await db.Database.ExecuteSqlRawAsync(
+                """
+                INSERT INTO "__EFMigrationsHistory" ("MigrationId", "ProductVersion")
+                VALUES ({0}, {1})
+                ON CONFLICT ("MigrationId") DO NOTHING;
+                """.Replace("{0}", "@p0").Replace("{1}", "@p1"),
+                new Npgsql.NpgsqlParameter("p0", migration),
+                new Npgsql.NpgsqlParameter("p1", productVersion));
+        }
+    }
+
+    private static async Task PatchLegacyUserColumnsAsync(AppDbContext db)
+    {
+        string[] statements =
+        {
+            "ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"FullName\" text NOT NULL DEFAULT '';",
+            "ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"AgencyName\" text;",
+            "ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"ApprovalStatus\" integer NOT NULL DEFAULT 0;",
+            "ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"IsKycVerified\" boolean NOT NULL DEFAULT false;",
+            "ALTER TABLE \"AspNetUsers\" ADD COLUMN IF NOT EXISTS \"CreatedAt\" timestamp with time zone NOT NULL DEFAULT now();"
+        };
+
+        foreach (var statement in statements)
+            await db.Database.ExecuteSqlRawAsync(statement);
+    }
+
+    private static async Task<bool> RelationExistsAsync(AppDbContext db, string relation)
+    {
+        var connection = db.Database.GetDbConnection();
+        if (connection.State != System.Data.ConnectionState.Open)
+            await connection.OpenAsync();
+
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT to_regclass(@relation) IS NOT NULL";
+        var parameter = command.CreateParameter();
+        parameter.ParameterName = "relation";
+        parameter.Value = relation;
+        command.Parameters.Add(parameter);
+
+        return await command.ExecuteScalarAsync() is true;
     }
 }

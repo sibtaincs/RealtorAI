@@ -35,7 +35,7 @@
 }
 .remove:hover { color: #dc2626; }
 .trusted {
-  font-size: .7rem; background: #ecfdf5; color: #059669;
+  font-size: .7rem; background: var(--primary-soft); color: var(--success);
   padding: 3px 8px; border-radius: 10px; font-weight: 700;
 }
 .thumb {
@@ -48,7 +48,7 @@
 .compare-col h3 { margin: 14px 14px 4px; font-size: 1.05rem; }
 .location { margin: 0 14px 10px; color: #64748b; font-size: .82rem; }
 .price {
-  margin: 0 14px 12px; font-size: 1.25rem; font-weight: 800; color: #0f766e;
+  margin: 0 14px 12px; font-size: 1.25rem; font-weight: 800; color: var(--primary);
 }
 .specs {
   display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 12px;

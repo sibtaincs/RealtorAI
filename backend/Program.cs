@@ -12,9 +12,14 @@ using RealEstateAI.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Database — SQL Server locally, PostgreSQL when a Postgres connection string is provided.
+// Database — PostgreSQL everywhere. Local development uses the container in
+// docker-compose.yml; Render injects its own managed instance. One provider
+// means one set of migrations and no local/production schema drift.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-                       ?? "Data Source=realestateai.db";
+                       ?? throw new InvalidOperationException(
+                           "ConnectionStrings:DefaultConnection is required (PostgreSQL). " +
+                           "For local development run: docker compose up -d db");
+
 if (connectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) ||
     connectionString.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
 {
@@ -32,14 +37,7 @@ if (connectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCas
 }
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-{
-    if (connectionString.Contains("Host=", StringComparison.OrdinalIgnoreCase))
-        options.UseNpgsql(connectionString);
-    else if (connectionString.Contains("Server=", StringComparison.OrdinalIgnoreCase))
-        options.UseSqlServer(connectionString);
-    else
-        options.UseSqlite(connectionString);
-});
+    options.UseNpgsql(connectionString, npgsql => npgsql.EnableRetryOnFailure(3)));
 
 // Identity
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>

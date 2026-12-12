@@ -52,7 +52,7 @@
   h1 { margin: 10px 0 4px; font-size: 1.7rem; }
   .location { color: #64748b; margin: 0; font-size: .9rem; }
   .price { font-size: 1.7rem; font-weight: 800; color: var(--primary); white-space: nowrap; }
-  .tier-badge { font-size: .78rem; font-weight: 700; color: var(--primary); background: #ecfdf5; border: 1px solid #a7f3d0; padding: 5px 10px; border-radius: 999px; margin-left: 10px; white-space: nowrap; }
+  .tier-badge { font-size: .78rem; font-weight: 700; color: var(--primary); background: var(--primary-soft); border: 1px solid var(--primary-ring); padding: 5px 10px; border-radius: 999px; margin-left: 10px; white-space: nowrap; }
 
   .fav-detail {
     align-self: center;
@@ -70,15 +70,15 @@
 
 .tag {
   display: inline-block; font-size: .72rem; font-weight: 700;
-  padding: 4px 10px; border-radius: 999px; background: #ecfdf5; color: var(--primary); margin-right: 6px;
+  padding: 4px 10px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); margin-right: 6px;
   &.rent { background: #f5f3ff; color: #7c3aed; }
   &.type { background: #f1f5f9; color: #475569; }
 }
 
 .specs {
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px;
   margin: 22px 0; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  @media (max-width: 600px) { grid-template-columns: repeat(3, 1fr); }
+  
   div { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
     span { font-size: 1.3rem; }
     strong { font-size: 1rem; }
@@ -117,7 +117,7 @@
 .send-btn { width: 100%; margin-top: 16px; }
 
 .sent { text-align: center; padding: 12px 0;
-  .check { width: 52px; height: 52px; border-radius: 50%; background: #d1fae5; color: #059669; display: grid; place-items: center; font-size: 1.6rem; margin: 0 auto 12px; }
+  .check { width: 52px; height: 52px; border-radius: 50%; background: var(--primary-ring); color: var(--success); display: grid; place-items: center; font-size: 1.6rem; margin: 0 auto 12px; }
   p { color: #64748b; font-size: .88rem; }
 }
 
@@ -129,9 +129,7 @@
 
 .similar { margin-top: 46px;
   h2 { font-size: 1.4rem; margin-bottom: 18px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
-    @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 600px) { grid-template-columns: 1fr; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr)); gap: 22px;
   }
 }
 

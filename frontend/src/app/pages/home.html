@@ -1,11 +1,11 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="eyebrow">🤖 AI-powered real estate agent · Pakistan</span>
-      <h1>Find your next <em>home</em><br />smartly.</h1>
+      <span class="eyebrow">AI property agent for Pakistan</span>
+      <h1>Know what a property is worth before you pay.</h1>
       <p>
         Find, compare and evaluate properties across Karachi, Lahore, Islamabad and across Pakistan.
-        AI agent answers your questions — in English too.
+        Ask the AI agent anything, check a fair price, and see which listings have verified papers.
       </p>
 
       <div class="hero-search">
@@ -20,7 +20,7 @@
                 [title]="listening() ? 'Listening...' : 'Voice search'">
           {{ listening() ? '🔴' : '🎤' }}
         </button>
-        <button class="btn-primary" (click)="apply()">Search Properties</button>
+        <button class="btn-accent" (click)="apply()">Search listings</button>
       </div>
       @if (listening()) { <p class="voice-hint">🎙 Voice search running — say a locality or city...</p> }
       @if (voiceError()) { <p class="voice-error">{{ voiceError() }}</p> }

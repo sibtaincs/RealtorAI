@@ -17,9 +17,7 @@
   input { width: 16px; height: 16px; accent-color: var(--primary); }
 }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-  @media (max-width: 900px) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: 600px) { grid-template-columns: 1fr; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 264px), 1fr)); gap: 18px;
 }
 
 .card { display: flex; flex-direction: column; gap: 6px;

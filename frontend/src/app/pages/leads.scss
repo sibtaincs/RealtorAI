@@ -25,7 +25,7 @@ select.status {
   font-family: inherit; font-size: .78rem; font-weight: 700;
   &.new { background: #eff6ff; color: #2563eb; }
   &.contacted { background: #f5f3ff; color: #7c3aed; }
-  &.interested { background: #ecfdf5; color: #059669; }
+  &.interested { background: var(--primary-soft); color: var(--success); }
   &.closed { background: #f0fdf4; color: #15803d; }
   &.lost { background: #fef2f2; color: #dc2626; }
 }
@@ -60,8 +60,8 @@ select.status {
 }
 
 .mini-btn.ai-reply {
-  background: #ecfdf5; border-color: #a7f3d0; color: #047857;
-  &:hover { background: #d1fae5; }
+  background: var(--primary-soft); border-color: var(--primary-ring); color: var(--accent-dark);
+  &:hover { background: var(--primary-ring); }
   &:disabled { opacity: .5; cursor: wait; }
 }
 

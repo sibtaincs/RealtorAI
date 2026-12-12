@@ -7,7 +7,7 @@
 }
 
 .progress-badge {
-  white-space: nowrap; background: #ecfdf5; color: var(--primary);
+  white-space: nowrap; background: var(--primary-soft); color: var(--primary);
   font-size: .76rem; font-weight: 700; padding: 6px 10px; border-radius: 20px;
 }
 
@@ -17,22 +17,22 @@
 .progress-fill { height: 100%; background: var(--primary); transition: width .25s ease; }
 
 .ocr-panel {
-  background: linear-gradient(135deg, #f0fdfa, #eff6ff);
-  border: 1px dashed #99f6e4; border-radius: 12px; padding: 14px; margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--primary-soft), #eff6ff);
+  border: 1px dashed var(--primary-ring); border-radius: 12px; padding: 14px; margin-bottom: 16px;
   .ocr-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 10px;
-    strong { font-size: .9rem; color: #0f766e; }
+    strong { font-size: .9rem; color: var(--primary); }
     span { font-size: .76rem; color: #64748b; }
   }
   .ocr-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .scan-btn {
-    display: inline-flex; align-items: center; background: #0f766e; color: #fff;
+    display: inline-flex; align-items: center; background: var(--primary); color: #fff;
     padding: 8px 14px; border-radius: 8px; font-size: .8rem; font-weight: 700;
-    cursor: pointer; &:hover { background: #115e59; }
+    cursor: pointer; &:hover { background: var(--primary-dark); }
   }
   .ocr-hint { font-size: .72rem; color: #94a3b8; }
-  .scan-notice { margin: 10px 0 0; font-size: .78rem; color: #0f766e; }
+  .scan-notice { margin: 10px 0 0; font-size: .78rem; color: var(--primary); }
   .scan-result { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
-  .scan-pill { font-size: .7rem; font-weight: 700; background: #ccfbf1; color: #0f766e; padding: 3px 8px; border-radius: 12px;
+  .scan-pill { font-size: .7rem; font-weight: 700; background: #ccfbf1; color: var(--primary); padding: 3px 8px; border-radius: 12px;
     &.good { background: #bbf7d0; color: #15803d; }
   }
   .scan-name { font-size: .72rem; color: #475569; background: #fff; padding: 3px 8px; border-radius: 12px; border: 1px solid #e2e8f0; }
@@ -54,7 +54,7 @@
   }
 }
 
-.verified-at { font-size: .72rem; color: #059669; white-space: nowrap; }
+.verified-at { font-size: .72rem; color: var(--success); white-space: nowrap; }
 
 .remove {
   border: none; background: transparent; color: #cbd5e1; cursor: pointer; font-size: .75rem;
