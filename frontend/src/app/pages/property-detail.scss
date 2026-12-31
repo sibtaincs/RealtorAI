@@ -186,3 +186,14 @@
   .hero-image { height: 240px; }
   .video-player { height: 220px; }
 }
+
+// Honeypot input: off-screen rather than display:none, because some bots skip
+// hidden fields but still fill anything they can focus.
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

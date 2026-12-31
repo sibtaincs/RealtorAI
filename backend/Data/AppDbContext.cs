@@ -34,6 +34,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<MasterData> MasterData => Set<MasterData>();
     public DbSet<Lease> Leases => Set<Lease>();
     public DbSet<Visit> Visits => Set<Visit>();
+    public DbSet<AiUsageRecord> AiUsageRecords => Set<AiUsageRecord>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -145,6 +146,16 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
                   .OnDelete(DeleteBehavior.Cascade);
             entity.HasIndex(r => new { r.Status, r.CreatedAt });
             entity.Property(r => r.Reason).HasMaxLength(500);
+        });
+
+        builder.Entity<AiUsageRecord>(entity =>
+        {
+            // Both ceiling queries run on every model call: one by caller and month, one
+            // by month alone, so the index carries ClientKey first then CreatedAt.
+            entity.HasIndex(r => new { r.ClientKey, r.CreatedAt });
+            entity.HasIndex(r => r.CreatedAt);
+            entity.Property(r => r.ClientKey).HasMaxLength(200);
+            entity.Property(r => r.Model).HasMaxLength(100);
         });
 
         builder.Entity<ContentItem>(entity =>

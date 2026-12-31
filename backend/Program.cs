@@ -1,5 +1,6 @@
 using Amazon.Runtime;
 using Amazon.S3;
+using System.Security.Claims;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
@@ -84,6 +85,10 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IPropertyService, PropertyService>();
 builder.Services.AddScoped<NearbyService>();
 builder.Services.AddScoped<ILeadService, LeadService>();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton(
+    builder.Configuration.GetSection("Ai:Limits").Get<AiLimitOptions>() ?? new AiLimitOptions());
+builder.Services.AddScoped<IAiBudgetService, AiBudgetService>();
 builder.Services.AddScoped<IAiService, AiService>();
 // Uploads: S3-compatible object storage (Cloudflare R2) when configured, local disk
 // otherwise. Render has no persistent disk, so the local path loses every file on
@@ -136,8 +141,35 @@ builder.Services.AddControllers()
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // Partition by signed-in user, falling back to client IP. A single constant key
+    // would make one abuser's traffic lock out every other caller.
+    static string PartitionKey(HttpContext context) =>
+        context.User.Identity?.IsAuthenticated == true
+            ? $"user:{context.User.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? context.User.Identity.Name}"
+            : $"ip:{context.Connection.RemoteIpAddress?.ToString() ?? "unknown"}";
+
     options.AddPolicy("auth-login", context => RateLimitPartition.GetFixedWindowLimiter(
-        "auth-login", _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+        PartitionKey(context),
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 10, Window = TimeSpan.FromMinutes(1) }));
+
+    // Every AI endpoint is anonymous and each request costs model tokens, so this is
+    // the first line of cost defence; AiBudgetService enforces the monthly ceiling.
+    options.AddPolicy("ai", context => RateLimitPartition.GetFixedWindowLimiter(
+        PartitionKey(context),
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1) }));
+
+    // Anonymous or cheap-to-send content: leads, inquiries, reviews, reports.
+    options.AddPolicy("submit", context => RateLimitPartition.GetFixedWindowLimiter(
+        PartitionKey(context),
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 5, Window = TimeSpan.FromMinutes(1) }));
+
+    options.OnRejected = async (context, token) =>
+    {
+        context.HttpContext.Response.Headers.RetryAfter = "60";
+        await context.HttpContext.Response.WriteAsJsonAsync(
+            new { message = "Too many requests. Try again in a minute." }, token);
+    };
 });
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi();

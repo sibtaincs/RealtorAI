@@ -2,6 +2,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using RealEstateAI.Api.Dtos;
 using RealEstateAI.Api.Services;
 
@@ -19,6 +20,7 @@ public class ReportsController : ControllerBase
     }
 
     [Authorize]
+    [EnableRateLimiting("submit")]
     [HttpPost]
     public async Task<IActionResult> Create(CreateReportDto input)
     {

@@ -157,7 +157,9 @@ public record CreateLeadDto(
     string Email,
     string Phone,
     string Message,
-    int? PropertyListingId);
+    int? PropertyListingId,
+    // Honeypot. The form renders it hidden and empty; anything here means a bot.
+    string? Website = null);
 
 public record LeadDto(
     int Id,

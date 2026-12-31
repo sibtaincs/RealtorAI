@@ -60,10 +60,16 @@ The app is client-rendered, so a crawler sees an empty shell. This is the main r
 - Move the API off the free Render tier: a 15-minute cold start is fatal for crawling and first impressions.
 - Automated Postgres backups with a documented, tested restore. Record the restore drill in this file when done.
 
-### M1.5 Abuse and cost controls
+### M1.5 Abuse and cost controls — DONE (2026-12-14)
+Rate limit policies `ai` (20/min) and `submit` (5/min) partitioned per user or IP, and `auth-login` fixed from a constant partition key to the same scheme. `AiBudgetService` adds a kill switch (`Ai:Limits:Enabled`), per-caller and global monthly token ceilings, and per-call cost logging in the new `AiUsageRecords` table, all hung off `AiService.CallModelAsync`. Honeypot `website` field on the anonymous lead POST. **CAPTCHA was not added** — the honeypot plus the 5/min limit was judged enough for now; revisit if spam gets through. Inquiry/review/report submissions are rate limited but only the lead form has a honeypot.
+
+<details><summary>Original item</summary>
+
 - Rate limiting currently covers only the `auth-login` policy in `backend/Program.cs`. Add per-user and per-IP policies for every AI endpoint, plus a monthly token ceiling per user and a global kill switch.
 - CAPTCHA or honeypot plus rate limit on lead, inquiry, review and report submission.
 - Log AI cost per request so the ceiling is enforceable.
+
+</details>
 
 ### M1.6 Auth hardening
 - Remove the development `Jwt:Key` default from `appsettings.json` and fail fast when the key is absent.

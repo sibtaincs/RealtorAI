@@ -64,6 +64,8 @@ export class PropertyDetail implements OnInit {
   email = '';
   phone = '';
   message = 'I am interested in this property. Please contact me.';
+  /** Honeypot, bound to a hidden input. A real visitor never fills it. */
+  website = '';
   sending = signal(false);
   sent = signal(false);
   formError = signal('');
@@ -237,7 +239,8 @@ export class PropertyDetail implements OnInit {
       email: this.email,
       phone: this.phone,
       message: this.message,
-      propertyListingId: p.id
+      propertyListingId: p.id,
+      website: this.website
     }).subscribe({
       next: () => {
         this.sent.set(true);

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using RealEstateAI.Api.Dtos;
 using RealEstateAI.Api.Models;
 using RealEstateAI.Api.Services;
@@ -18,9 +19,17 @@ public class LeadsController : ControllerBase
     }
 
     [AllowAnonymous]
+    [EnableRateLimiting("submit")]
     [HttpPost]
     public async Task<IActionResult> Create(CreateLeadDto input)
-        => Ok(await _service.CreateAsync(input));
+    {
+        // Honeypot: a real browser leaves the hidden field empty, a bot fills every input.
+        // Answer 200 so the bot cannot tell it was dropped.
+        if (!string.IsNullOrWhiteSpace(input.Website))
+            return Ok(new { id = 0, status = "received" });
+
+        return Ok(await _service.CreateAsync(input));
+    }
 
     [Authorize]
     [HttpGet]

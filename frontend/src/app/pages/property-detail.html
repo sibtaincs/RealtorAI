@@ -271,6 +271,17 @@
               <textarea [(ngModel)]="message"></textarea>
             </div>
 
+            <!-- Honeypot: hidden from people and assistive tech, filled in by bots.
+                 The API silently drops any inquiry that arrives with it set. -->
+            <input
+              class="hp-field"
+              type="text"
+              name="website"
+              autocomplete="off"
+              tabindex="-1"
+              aria-hidden="true"
+              [(ngModel)]="website" />
+
             @if (formError()) { <p class="error">{{ formError() }}</p> }
 
             <button class="btn-primary send-btn" (click)="sendInquiry()" [disabled]="sending()">

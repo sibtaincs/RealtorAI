@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using RealEstateAI.Api.Dtos;
 using RealEstateAI.Api.Services;
 
@@ -6,6 +7,10 @@ namespace RealEstateAI.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+// Anonymous by design (the chat widget serves visitors), so the rate limit is the only
+// thing between a scripted caller and the model token bill. AiBudgetService adds the
+// monthly ceiling and the kill switch on top.
+[EnableRateLimiting("ai")]
 public class AiController : ControllerBase
 {
     private readonly IAiService _ai;

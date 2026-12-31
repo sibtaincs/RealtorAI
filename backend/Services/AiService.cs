@@ -37,16 +37,24 @@ public class AiService : IAiService
     private readonly HttpClient _http;
     private readonly IWebSearchService _webSearch;
     private readonly IWebHostEnvironment _env;
+    private readonly IAiBudgetService _budget;
     private readonly string? _apiKey;
     private readonly string _endpoint;
     private readonly string _model;
 
-    public AiService(IPropertyService properties, HttpClient http, IWebHostEnvironment env, IConfiguration config, IWebSearchService webSearch)
+    public AiService(
+        IPropertyService properties,
+        HttpClient http,
+        IWebHostEnvironment env,
+        IConfiguration config,
+        IWebSearchService webSearch,
+        IAiBudgetService budget)
     {
         _properties = properties;
         _http = http;
         _webSearch = webSearch;
         _env = env;
+        _budget = budget;
         _apiKey = config["Ai:ApiKey"];
         _endpoint = config["Ai:Endpoint"] ?? "https://api.openai.com/v1/chat/completions";
         _model = config["Ai:Model"] ?? "gpt-4o-mini";
@@ -756,6 +764,10 @@ public class AiService : IAiService
     {
         if (string.IsNullOrWhiteSpace(_apiKey)) return null;
 
+        // Kill switch and monthly ceilings (M1.5). Returning null puts the caller on the
+        // local rule-based agent, which is the same path as a missing key or a failure.
+        if (!await _budget.CanCallModelAsync()) return null;
+
         try
         {
             // Vision models accept a content array with text + image_url parts.
@@ -791,9 +803,29 @@ public class AiService : IAiService
             request.Content = new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
 
             using var response = await _http.SendAsync(request);
-            if (!response.IsSuccessStatusCode) return null;
+            if (!response.IsSuccessStatusCode)
+            {
+                // A rejected call still consumed quota at the provider in some cases, and
+                // recording it is what makes a failure storm visible in the cost log.
+                await _budget.RecordAsync(_model, 0, 0, succeeded: false);
+                return null;
+            }
 
             using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+
+            var promptTokens = 0;
+            var completionTokens = 0;
+            if (doc.RootElement.TryGetProperty("usage", out var usage))
+            {
+                // Ollama and some proxies omit usage; the call is then recorded as zero.
+                if (usage.TryGetProperty("prompt_tokens", out var p) && p.TryGetInt32(out var pv))
+                    promptTokens = pv;
+                if (usage.TryGetProperty("completion_tokens", out var c) && c.TryGetInt32(out var cv))
+                    completionTokens = cv;
+            }
+
+            await _budget.RecordAsync(_model, promptTokens, completionTokens, succeeded: true);
+
             return doc.RootElement
                 .GetProperty("choices")[0]
                 .GetProperty("message")
@@ -802,6 +834,17 @@ public class AiService : IAiService
         }
         catch
         {
+            // Record the attempt as well: without this, an unreachable endpoint or a
+            // timeout storm leaves no trace in the cost log at all.
+            try
+            {
+                await _budget.RecordAsync(_model, 0, 0, succeeded: false);
+            }
+            catch
+            {
+                // Metering must never replace the caller's fallback answer.
+            }
+
             return null;
         }
     }

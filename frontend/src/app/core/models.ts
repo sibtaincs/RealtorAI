@@ -184,6 +184,8 @@ export interface CreateLead {
   phone: string;
   message: string;
   propertyListingId: number | null;
+  /** Honeypot. Always sent empty by the real form; a filled value is dropped server-side. */
+  website?: string;
 }
 
 export interface AuthResponse {
