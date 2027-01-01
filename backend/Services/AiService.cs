@@ -38,6 +38,7 @@ public class AiService : IAiService
     private readonly IWebSearchService _webSearch;
     private readonly IWebHostEnvironment _env;
     private readonly IAiBudgetService _budget;
+    private readonly IRetrievalService _retrieval;
     private readonly string? _apiKey;
     private readonly string _endpoint;
     private readonly string _model;
@@ -48,13 +49,15 @@ public class AiService : IAiService
         IWebHostEnvironment env,
         IConfiguration config,
         IWebSearchService webSearch,
-        IAiBudgetService budget)
+        IAiBudgetService budget,
+        IRetrievalService retrieval)
     {
         _properties = properties;
         _http = http;
         _webSearch = webSearch;
         _env = env;
         _budget = budget;
+        _retrieval = retrieval;
         _apiKey = config["Ai:ApiKey"];
         _endpoint = config["Ai:Endpoint"] ?? "https://api.openai.com/v1/chat/completions";
         _model = config["Ai:Model"] ?? "gpt-4o-mini";
@@ -64,6 +67,12 @@ public class AiService : IAiService
     {
         var listings = await _properties.GetForAiContextAsync(24);
         var context = BuildContext(listings);
+
+        // Retrieved passages from the RAG index: area guides, price indices and the full
+        // listing text, which the 24-listing summary above cannot carry. Empty whenever the
+        // index is off, empty or unreachable, and the answer is then exactly what it was
+        // before retrieval existed.
+        var retrieved = await _retrieval.RetrieveAsync(message);
 
         var webResults = Array.Empty<WebSearchResultDto>();
         if (NeedsWebSearch(message))
@@ -80,12 +89,18 @@ public class AiService : IAiService
                 "Never invent properties, prices or facts. Show prices in lakh/crore PKR. " +
                 "Be concise (max 140 words). Suggest the user book a visit or send an inquiry when relevant.\n\n" +
                 "AVAILABLE LISTINGS:\n" + context +
+                (retrieved.HasPassages
+                    ? "\n\nKNOWLEDGE BASE (numbered passages from this portal):\n" + retrieved.ContextText +
+                      "\n\nWhen a neighbourhood, price-trend or project claim comes from a passage above, " +
+                      "cite it inline as [1], [2]. Make no neighbourhood claim that no passage supports."
+                    : string.Empty) +
                 (webResults.Length > 0 ? "\n\nWEB RESULTS:\n" + string.Join("\n", webResults.Select(w => $"- {w.Title}: {w.Snippet} ({w.Url})")) : string.Empty);
 
             var reply = await CallModelAsync(system, message);
             if (!string.IsNullOrWhiteSpace(reply))
             {
-                return new AiChatResponseDto(reply, "ai", Array.Empty<int>(), webResults);
+                return new AiChatResponseDto(
+                    AppendSources(reply, retrieved), "ai", Array.Empty<int>(), webResults);
             }
         }
 
@@ -724,6 +739,25 @@ public class AiService : IAiService
     private int[] FindMatchingIds(string message, IReadOnlyList<PropertyDto> listings)
     {
         return LocalChat(message, listings).RecommendedPropertyIds;
+    }
+
+    /// <summary>
+    /// Expands the [n] markers the model used into a source list under the answer. Only
+    /// passages the model actually cited are listed: naming the other retrieved passages
+    /// would claim support the answer never used. Nothing is appended when it cited none.
+    /// </summary>
+    private static string AppendSources(string reply, RagContext retrieved)
+    {
+        if (!retrieved.HasPassages) return reply;
+
+        var cited = new List<string>();
+        for (var i = 0; i < retrieved.Passages.Count; i++)
+        {
+            if (!reply.Contains($"[{i + 1}]", StringComparison.Ordinal)) continue;
+            cited.Add($"[{i + 1}] {retrieved.Passages[i].Title}");
+        }
+
+        return cited.Count == 0 ? reply : reply + "\n\nSources:\n" + string.Join("\n", cited);
     }
 
     private static string BuildContext(IReadOnlyList<PropertyDto> listings)

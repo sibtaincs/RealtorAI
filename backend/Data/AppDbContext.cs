@@ -35,6 +35,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Lease> Leases => Set<Lease>();
     public DbSet<Visit> Visits => Set<Visit>();
     public DbSet<AiUsageRecord> AiUsageRecords => Set<AiUsageRecord>();
+    public DbSet<RagChunk> RagChunks => Set<RagChunk>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -156,6 +157,17 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             entity.HasIndex(r => r.CreatedAt);
             entity.Property(r => r.ClientKey).HasMaxLength(200);
             entity.Property(r => r.Model).HasMaxLength(100);
+        });
+
+        builder.Entity<RagChunk>(entity =>
+        {
+            // Re-indexing looks a chunk up by its exact source position, and the indexer
+            // must never create a second row for the same position, so the key is unique.
+            entity.HasIndex(c => new { c.SourceKind, c.SourceId, c.ChunkIndex }).IsUnique();
+            entity.Property(c => c.SourceKind).HasMaxLength(30);
+            entity.Property(c => c.Title).HasMaxLength(300);
+            entity.Property(c => c.EmbeddingModel).HasMaxLength(100);
+            entity.Property(c => c.ContentHash).HasMaxLength(64);
         });
 
         builder.Entity<ContentItem>(entity =>

@@ -1,6 +1,6 @@
 # Phase 4 Roadmap — Trust, Production Hardening and AI
 
-Last updated: 2026-12-12
+Last updated: 2026-12-31
 Status: Draft for execution. Milestones are ordered; inside a milestone, items are ordered too.
 
 ## 1. Where the product stands
@@ -141,8 +141,14 @@ Expiry and refresh cycle, a public "last updated" on every listing, and a respon
 
 ## 7. M5 — Discovery (P1)
 
-### M5.1 Semantic search
+### M5.1 Semantic search — DONE for chat (2026-12-31)
+`RagIndexer` chunks every Active listing and every content item into `RagChunks` and embeds them through `EmbeddingService` (Ollama `nomic-embed-text` by default, any OpenAI-compatible endpoint hosted, deterministic local hashing embedder when there is no key or the endpoint is down). `RetrievalService` scores `0.75 * cosine + 0.25 * lexical overlap` over an in-memory snapshot of the table and feeds the top passages into `AiService.ChatAsync`. Embedding spend goes through the same `AiBudgetService` ceilings as chat (M1.5), and a re-index re-embeds only chunks whose text or embedder changed, so a restart normally costs nothing. **Property search itself still uses SQL `Contains`** — only chat is semantic; wiring retrieval into `/api/properties` search is the remaining half and belongs with M5.2.
+
+<details><summary>Original item</summary>
+
 Search and chat use SQL `Contains` matching. Store a listing embedding (Ollama `nomic-embed-text` locally, any OpenAI-compatible endpoint hosted), rank by cosine similarity, and pass the top N into `AiService.ChatAsync` as context so "3 bed near a good school in DHA under 2 crore" works.
+
+</details>
 
 ### M5.2 Scalable search backend
 Postgres full-text plus trigram, or Meilisearch/Typesense, with caching for hot queries. `Contains` over the table will not survive real inventory.
@@ -150,8 +156,14 @@ Postgres full-text plus trigram, or Meilisearch/Typesense, with caching for hot 
 ### M5.3 Visual search
 "Find homes that look like this" from an uploaded photo, reusing the M2.1 image embeddings.
 
-### M5.4 Neighbourhood answers grounded in data
+### M5.4 Neighbourhood answers grounded in data — PARTIAL (2026-12-31)
+The retrieval half is in place: area guides, area trends and price indices are indexed as content items, `ChatAsync` hands the model numbered passages and instructs it to cite them as `[1]`/`[2]` and to make no neighbourhood claim a passage does not support, and `AppendSources` lists back only the passages the answer actually cited. **Open data is not ingested** — schools, water availability, load-shedding, flood exposure and commute times are still not in the corpus, so grounding is only as good as the editorial area guides. Citation is also instructed, not enforced: nothing rejects an answer that makes an uncited claim.
+
+<details><summary>Original item</summary>
+
 RAG over area guides plus open data (schools, water availability, load-shedding, flood exposure, commute times) with citations. Answers must cite; no unsourced neighbourhood claims.
+
+</details>
 
 ### M5.5 Map-based plot collections
 Agents group plots into a named collection with a public share link — the closest thing to a daily-use agent tool, and a direct answer to Zameen's agent collections.

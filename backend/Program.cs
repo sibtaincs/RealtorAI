@@ -90,6 +90,17 @@ builder.Services.AddSingleton(
     builder.Configuration.GetSection("Ai:Limits").Get<AiLimitOptions>() ?? new AiLimitOptions());
 builder.Services.AddScoped<IAiBudgetService, AiBudgetService>();
 builder.Services.AddScoped<IAiService, AiService>();
+// RAG embeddings (M2). A typed client, because the embeddings endpoint needs its own
+// timeout: the shared AddHttpClient() default would leave a reindex hanging on a dead
+// Ollama for 100 seconds per batch instead of degrading to the local hashing embedder.
+builder.Services.AddSingleton(
+    builder.Configuration.GetSection("Ai:Embedding").Get<EmbeddingOptions>() ?? new EmbeddingOptions());
+builder.Services.AddHttpClient<IEmbeddingService, EmbeddingService>();
+builder.Services.AddSingleton(
+    builder.Configuration.GetSection("Ai:Rag").Get<RagOptions>() ?? new RagOptions());
+builder.Services.AddScoped<IRagIndexer, RagIndexer>();
+builder.Services.AddScoped<IRetrievalService, RetrievalService>();
+builder.Services.AddHostedService<RagIndexWorker>();
 // Uploads: S3-compatible object storage (Cloudflare R2) when configured, local disk
 // otherwise. Render has no persistent disk, so the local path loses every file on
 // redeploy — production must have the Storage section set.
